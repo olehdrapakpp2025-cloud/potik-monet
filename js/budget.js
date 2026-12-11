@@ -244,7 +244,9 @@
     if (categories[type].has(previous)) el.category.value = previous;
   }
 
-  const categoryName = (op) => categories[op.type].get(op.category) || "Інше";
+  // Якщо data.json не завантажився, назв категорій немає — показуємо це чесно, а не «Інше» для всього
+  const categoryName = (op) =>
+    categories[op.type].size === 0 ? "Категорія (назви не завантажились)" : categories[op.type].get(op.category) || "Інше";
 
   /* ---------- Розрахунки ---------- */
   function summarize(monthOps) {
@@ -260,7 +262,7 @@
     const balance = income - expense;
     const rate = income > 0 ? Math.round((balance / income) * 100) : null; // без ділення на 0
     const rows = [...byCategory.entries()]
-      .map(([id, sum]) => ({ id, name: categories.expense.get(id) || "Інше", sum, share: expense > 0 ? (sum / expense) * 100 : 0 }))
+      .map(([id, sum]) => ({ id, name: categoryName({ type: "expense", category: id }), sum, share: expense > 0 ? (sum / expense) * 100 : 0 }))
       .sort((a, b) => b.sum - a.sum);
     return { income, expense, balance, rate, rows };
   }
