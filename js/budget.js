@@ -361,7 +361,9 @@
     }
     const n = sorted.length;
     el.count.textContent = `${n} ${plural(n, "запис", "записи", "записів")}`;
-    el.empty.hidden = n > 0;
+    // атрибут hidden не діє на елемент з класом flex (утиліта перебиває стиль [hidden]) — перемикаємо класи
+    el.empty.classList.toggle("hidden", n > 0);
+    el.empty.classList.toggle("flex", n === 0);
   }
 
   function render() {
