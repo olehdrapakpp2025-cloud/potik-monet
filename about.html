@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth scroll-pt-[5.5rem]">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Про сервіс — галерея, відео й відгуки — Потік монет</title>
+    <meta name="description" content="Як виглядає «Потік монет»: галерея інтерфейсу, відео «Перший бюджет» від експертів НБУ, принципи сервісу та відгуки користувачів." />
+    <meta name="theme-color" content="#F4F7FB" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0A192F" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://potik-monet.vercel.app/about.html" />
+    <!-- Open Graph: картка посилання в соцмережах і месенджерах -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:site_name" content="Потік монет" />
+    <meta property="og:title" content="Про сервіс — галерея, відео й відгуки — Потік монет" />
+    <meta property="og:description" content="Як виглядає «Потік монет»: галерея інтерфейсу, відео «Перший бюджет» від експертів НБУ, принципи сервісу та відгуки користувачів." />
+    <meta property="og:url" content="https://potik-monet.vercel.app/about.html" />
+    <meta property="og:image" content="https://potik-monet.vercel.app/assets/images/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Потік монет — розумне планування бюджету: доходи, витрати й цілі" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/icons/logo-mark.svg" type="image/svg+xml" />
+
+    <!-- Тема до першого кадру: збережений вибір або системна; без «спалаху» іншої теми (js/theme.js) -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        var saved = null;
+        try { saved = localStorage.getItem("potik-theme"); } catch (e) {}
+        if (saved === "dark" || (saved !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches)) root.classList.add("dark");
+      })();
+    </script>
+
+    <!-- Стилі: зібраний Tailwind CLI (npm run build:css) + власні стилі -->
+    <link rel="stylesheet" href="css/tailwind.css" />
+    <link rel="stylesheet" href="css/custom.css" />
+    <!-- Шрифти зі свого домену (@font-face у css/tailwind.css) -->
+    <link rel="preload" href="assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/montserrat-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- CSS бібліотек галереї й слайдера не блокує рендер (media=print → all); точні версії + SRI -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css"
+      integrity="sha384-gAPqlBuTCdtVcYt9ocMOYWrnBZ4XSL6q+4eXqwNycOr4iFczhNKtnYhF3NEXJM51"
+      crossorigin="anonymous"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css"
+      integrity="sha384-qlUhevqmCF5AxtnfkF0zXJClBzA6GJuX/UrLejCfE61bBGt+zo/My0AJ+ojVmUSb"
+      crossorigin="anonymous"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <script src="js/data-render.js" defer></script>
+    <script src="js/plugins.js" defer></script>
+    <!-- Спільні скрипти: тема, мобільне меню (+ симулятор і курси НБУ на головній) -->
+    <script src="js/theme.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <!-- Vercel Web Analytics: анонімна статистика відвідувань без cookie.
+         Підключається лише на домені Vercel — на GitHub Pages, Netlify і localhost скрипта немає (не буде 404) -->
+    <script>
+      if (/\.vercel\.app$/.test(location.hostname)) {
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        var va = document.createElement("script");
+        va.src = "/_vercel/insights/script.js";
+        va.defer = true;
+        document.head.appendChild(va);
+      }
+    </script>
+  </head>
+
+  <body class="selection:bg-accent selection:text-ink-onaccent bg-page font-sans text-base font-normal leading-[1.6] text-ink antialiased">
+    <!-- Посилання для користувачів клавіатури та скрінрідерів -->
+    <a
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-ink-onaccent"
+      href="#main"
+      >Перейти до основного вмісту</a
+    >
+
+    <!-- КОМПОНЕНТ: Header / Navbar (спільний для 5 сторінок) -->
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-page/80 backdrop-blur-lg" id="pochatok">
+      <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)] flex min-h-header flex-wrap items-center gap-4">
+        <div class="flex flex-1 items-center gap-3 max-md:mr-auto max-md:flex-none">
+          <a class="inline-flex items-center gap-3" href="index.html" aria-label="Потік монет — на головну">
+            <img class="size-10 max-sm:size-8" src="assets/icons/logo-mark.svg" alt="" width="40" height="40" />
+            <span class="whitespace-nowrap font-heading text-lg font-semibold max-[380px]:text-base">Потік монет</span>
+          </a>
+        </div>
+
+        <nav
+          class="max-md:order-3 max-md:basis-full [.js_&]:max-md:data-[open=false]:hidden"
+          id="primary-nav"
+          data-open="false"
+          aria-label="Головна навігація"
+        >
+          <ul class="flex items-center gap-6 max-md:flex-col max-md:items-stretch max-md:gap-0 max-md:pb-4">
+            <li>
+              <a class="inline-block py-2 text-sm text-ink-muted transition-colors duration-150 hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink max-md:block max-md:rounded-lg max-md:px-4 max-md:py-3 max-md:hover:bg-white/5" href="index.html">Головна</a>
+            </li>
+            <li>
+              <a class="inline-block py-2 text-sm text-ink-muted transition-colors duration-150 hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink max-md:block max-md:rounded-lg max-md:px-4 max-md:py-3 max-md:hover:bg-white/5" href="budget.html">Мій бюджет</a>
+            </li>
+            <li>
+              <a class="inline-block py-2 text-sm text-ink-muted transition-colors duration-150 hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink max-md:block max-md:rounded-lg max-md:px-4 max-md:py-3 max-md:hover:bg-white/5" href="goal.html">Калькулятор цілі</a>
+            </li>
+            <li>
+              <a class="inline-block py-2 text-sm text-ink-muted transition-colors duration-150 hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink max-md:block max-md:rounded-lg max-md:px-4 max-md:py-3 max-md:hover:bg-white/5" href="about.html" aria-current="page">Про сервіс</a>
+            </li>
+            <li>
+              <a class="inline-block py-2 text-sm text-ink-muted transition-colors duration-150 hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink max-md:block max-md:rounded-lg max-md:px-4 max-md:py-3 max-md:hover:bg-white/5" href="contacts.html">Контакти</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="flex flex-1 items-center justify-end gap-3 max-md:flex-none max-[380px]:gap-2">
+          <!-- Перемикач теми: стан — aria-pressed, вибір зберігається в localStorage (js/theme.js) -->
+          <button
+            class="grid size-11 cursor-pointer place-items-center rounded-xl border border-white/10 bg-white/5 text-ink transition-colors duration-150 hover:border-accent/50 hover:text-accent"
+            type="button"
+            id="theme-toggle"
+            aria-pressed="false"
+            aria-label="Темна тема"
+            title="Перемкнути тему"
+          >
+            <svg class="icon dark:hidden" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#moon"></use></svg>
+            <svg class="icon hidden dark:inline-block" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#sun"></use></svg>
+          </button>
+          <button
+            class="group hidden size-11 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-xl border border-white/10 bg-white/5 p-0 [.js_&]:max-md:inline-flex"
+            type="button"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            aria-label="Відкрити меню"
+          >
+            <span class="h-0.5 w-5 rounded-full bg-ink transition duration-[250ms] group-aria-expanded:translate-y-[7px] group-aria-expanded:rotate-45" aria-hidden="true"></span>
+            <span class="h-0.5 w-5 rounded-full bg-ink transition duration-150 group-aria-expanded:opacity-0" aria-hidden="true"></span>
+            <span class="h-0.5 w-5 rounded-full bg-ink transition duration-[250ms] group-aria-expanded:-translate-y-[7px] group-aria-expanded:-rotate-45" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <!-- Заголовок сторінки -->
+      <section class="hero-glow pb-10 pt-[clamp(2.5rem,1rem+6vw,5rem)]" aria-labelledby="page-title">
+        <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)] flex flex-col items-start gap-4">
+          <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-accent before:size-[0.4rem] before:flex-none before:rounded-full before:bg-accent before:content-['']">Про сервіс</p>
+          <h1 class="font-heading max-w-[24ch] text-section font-semibold tracking-[-0.01em]" id="page-title">Як працює «Потік монет»</h1>
+          <p class="max-w-[42rem] text-lg text-ink-muted">Концепція сервісу, який допомагає бачити доходи й витрати, ставити цілі й відкладати без стресу. Нижче — як виглядає інтерфейс, корисне відео та відгуки.</p>
+        </div>
+      </section>
+
+      <!-- КОМПОНЕНТ: Галерея інтерфейсу (ЛР №10, Fancybox v5). Усі посилання з data-fancybox="potik-gallery" — один альбом -->
+      <section class="pb-section" id="galereia" aria-labelledby="gallery-title">
+        <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)] flex flex-col gap-10">
+          <header class="flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between">
+            <div class="flex flex-col items-start gap-4">
+              <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-accent before:size-[0.4rem] before:flex-none before:rounded-full before:bg-accent before:content-['']">Галерея інтерфейсу</p>
+              <h2 class="font-heading font-semibold tracking-[-0.01em] max-w-[22ch] text-section max-md:max-w-none" id="gallery-title">Як виглядає «Потік монет»</h2>
+            </div>
+            <p class="max-w-[26rem] text-ink-muted">Знімки екранів цього лендингу. Натисни на картку, щоб відкрити альбом: гортай, збільшуй, на телефоні — свайпом.</p>
+          </header>
+
+          <ul class="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3" role="list">
+            <li>
+              <a class="group block overflow-hidden rounded-2xl border border-white/10 bg-inset transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-glow focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40" href="assets/gallery/simulator-default.webp" data-fancybox="potik-gallery" data-caption="Симулятор: 2 000 ₴ щомісяця → 24 000 ₴ за рік">
+                <span class="relative block aspect-[16/10] overflow-hidden">
+                  <img class="size-full object-cover object-top transition duration-500 group-hover:scale-[1.04]" src="assets/gallery/simulator-default-thumb.webp" alt="Симулятор заощаджень: 2 000 гривень щомісяця, 24 000 гривень за 12 місяців" width="640" height="400" loading="lazy" decoding="async" />
+                  <span class="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-page/80 text-accent opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#magnifying-glass-plus"></use></svg></span>
+                </span>
+                <span class="block px-5 py-4 text-sm text-ink-muted">Симулятор заощаджень</span>
+              </a>
+            </li>
+            <li>
+              <a class="group block overflow-hidden rounded-2xl border border-white/10 bg-inset transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-glow focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40" href="assets/gallery/simulator-5000.webp" data-fancybox="potik-gallery" data-caption="Повзунок на 5 000 ₴ — результат оновлюється одразу">
+                <span class="relative block aspect-[16/10] overflow-hidden">
+                  <img class="size-full object-cover object-top transition duration-500 group-hover:scale-[1.04]" src="assets/gallery/simulator-5000-thumb.webp" alt="Симулятор із сумою 5 000 гривень на місяць і результатом 60 000 гривень" width="640" height="400" loading="lazy" decoding="async" />
+                  <span class="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-page/80 text-accent opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#magnifying-glass-plus"></use></svg></span>
+                </span>
+                <span class="block px-5 py-4 text-sm text-ink-muted">Миттєвий перерахунок</span>
+              </a>
+            </li>
+            <li>
+              <a class="group block overflow-hidden rounded-2xl border border-white/10 bg-inset transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-glow focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40" href="assets/gallery/how-it-works.webp" data-fancybox="potik-gallery" data-caption="Три прості кроки: бачиш картину, налаштовуєш, заощаджуєш">
+                <span class="relative block aspect-[16/10] overflow-hidden">
+                  <img class="size-full object-cover object-top transition duration-500 group-hover:scale-[1.04]" src="assets/gallery/how-it-works-thumb.webp" alt="Розділ «Як це працює» з трьома картками кроків" width="640" height="400" loading="lazy" decoding="async" />
+                  <span class="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-page/80 text-accent opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#magnifying-glass-plus"></use></svg></span>
+                </span>
+                <span class="block px-5 py-4 text-sm text-ink-muted">Як це працює</span>
+              </a>
+            </li>
+            <li>
+              <a class="group block overflow-hidden rounded-2xl border border-white/10 bg-inset transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-glow focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40" href="assets/gallery/nbu-rates.webp" data-fancybox="potik-gallery" data-caption="Інформер з офіційними курсами НБУ та еквівалентом плану у валюті">
+                <span class="relative block aspect-[16/10] overflow-hidden">
+                  <img class="size-full object-cover object-top transition duration-500 group-hover:scale-[1.04]" src="assets/gallery/nbu-rates-thumb.webp" alt="Інформер «Офіційний курс НБУ» з курсами долара, євро та злотого" width="640" height="400" loading="lazy" decoding="async" />
+                  <span class="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-page/80 text-accent opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#magnifying-glass-plus"></use></svg></span>
+                </span>
+                <span class="block px-5 py-4 text-sm text-ink-muted">Курси НБУ</span>
+              </a>
+            </li>
+            <li>
+              <a class="group block overflow-hidden rounded-2xl border border-white/10 bg-inset transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-glow focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40" href="assets/gallery/feedback-form.webp" data-fancybox="potik-gallery" data-caption="Форма зворотного зв’язку зі станами валідації (ЛР №9)">
+                <span class="relative block aspect-[16/10] overflow-hidden">
+                  <img class="size-full object-cover object-top transition duration-500 group-hover:scale-[1.04]" src="assets/gallery/feedback-form-thumb.webp" alt="Форма «Напиши нам» з зеленими й червоними станами полів" width="640" height="400" loading="lazy" decoding="async" />
+                  <span class="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-page/80 text-accent opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#magnifying-glass-plus"></use></svg></span>
+                </span>
+                <span class="block px-5 py-4 text-sm text-ink-muted">Форма зворотного зв’язку</span>
+              </a>
+            </li>
+            <li>
+              <a class="group block overflow-hidden rounded-2xl border border-white/10 bg-inset transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-glow focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40" href="assets/gallery/simulator-mobile.webp" data-fancybox="potik-gallery" data-caption="Мобільна версія: симулятор на екрані 390 px">
+                <span class="relative block aspect-[16/10] overflow-hidden">
+                  <img class="size-full object-cover object-top transition duration-500 group-hover:scale-[1.04]" src="assets/gallery/simulator-mobile-thumb.webp" alt="Симулятор заощаджень на мобільному екрані" width="640" height="400" loading="lazy" decoding="async" />
+                  <span class="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-page/80 text-accent opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#magnifying-glass-plus"></use></svg></span>
+                </span>
+                <span class="block px-5 py-4 text-sm text-ink-muted">Мобільна версія</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-auto py-section" id="video" aria-labelledby="video-title">
+        <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)] flex flex-col items-center gap-10">
+          <header class="flex flex-col items-center gap-4 text-center">
+            <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-accent before:size-[0.4rem] before:flex-none before:rounded-full before:bg-accent before:content-['']">Відео</p>
+            <h2 class="font-heading font-semibold tracking-[-0.01em] max-w-[22ch] text-section max-md:max-w-none" id="video-title">Перший бюджет: з чого почати</h2>
+            <p class="max-w-[26rem] text-ink-muted">
+              Вебінар від експертів НБУ про доходи, витрати й заощадження — корисний контекст перед
+              тим, як планувати власний внесок.
+            </p>
+          </header>
+
+          <figure class="w-full max-w-video">
+            <!-- Пропорція 16:9 — клас aspect-video; ширина, радіус і тінь — зі змінних :root (css/custom.css) -->
+            <div class="aspect-video overflow-hidden rounded-video border border-white/10 bg-inset shadow-video">
+              <iframe
+                class="size-full border-0"
+                src="https://www.youtube-nocookie.com/embed/FL59O7wsU54"
+                title="Відео: Перший бюджет — витрати, доходи і заощадження. Вебінар від експертів НБУ"
+                loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <figcaption class="mt-3 text-center text-xs text-ink-muted">
+              «Перший бюджет: витрати, доходи і заощадження».
+              <a
+                class="underline underline-offset-[3px] transition-colors duration-150 hover:text-accent"
+                href="https://www.youtube.com/watch?v=FL59O7wsU54"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Дивитися на YouTube<span class="sr-only"> (відкриється в новій вкладці)</span></a
+              >
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- КОМПОНЕНТ: Trust — принципи сервісу (лише те, що можна перевірити в макеті) -->
+      <section class="cv-auto pb-section" id="dovira" aria-labelledby="trust-title">
+        <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)]">
+          <header class="mb-12 flex flex-col items-center gap-4 text-center">
+            <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-accent before:size-[0.4rem] before:flex-none before:rounded-full before:bg-accent before:content-['']">Довіра</p>
+            <h2 class="font-heading font-semibold tracking-[-0.01em] max-w-[22ch] text-section max-md:max-w-none" id="trust-title">Прозорі правила замість гучних обіцянок</h2>
+            <p class="max-w-[26rem] text-ink-muted">
+              «Потік монет» — концепція сервісу, тому ми показуємо лише те, що можна перевірити в самому макеті.
+            </p>
+          </header>
+
+          <dl class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-6">
+            <div class="rounded-3xl border border-white/10 bg-white/5 p-6 flex flex-col-reverse justify-end gap-2">
+              <dt class="text-sm text-ink-muted">відсотків у розрахунку: лише внесок × кількість місяців</dt>
+              <dd class="font-heading text-figure font-bold text-accent">0</dd>
+            </div>
+            <div class="rounded-3xl border border-white/10 bg-white/5 p-6 flex flex-col-reverse justify-end gap-2">
+              <dt class="text-sm text-ink-muted">банківських карток для підключення: симулятор працює без реєстрації</dt>
+              <dd class="font-heading text-figure font-bold text-accent">0</dd>
+            </div>
+            <div class="rounded-3xl border border-white/10 bg-white/5 p-6 flex flex-col-reverse justify-end gap-2">
+              <dt class="text-sm text-ink-muted">кроки від суми до плану: сума, термін, результат</dt>
+              <dd class="font-heading text-figure font-bold text-accent">3</dd>
+            </div>
+            <div class="rounded-3xl border border-white/10 bg-white/5 p-6 flex flex-col-reverse justify-end gap-2">
+              <dt class="text-sm text-ink-muted">місяців — горизонт за замовчуванням; можна обрати 6 або 24</dt>
+              <dd class="font-heading text-figure font-bold text-accent">12</dd>
+            </div>
+          </dl>
+          <p class="mt-8 text-center text-xs text-ink-muted">
+            Відгуків користувачів поки немає: сервіс на стадії концепції. Блок із реальними відгуками з’явиться після запуску.
+          </p>
+        </div>
+      </section>
+
+      <!-- КОМПОНЕНТ: Відгуки (ЛР №10, Swiper.js 11). Ініціалізація — js/plugins.js -->
+      <section class="cv-auto reviews-section pb-section" id="vidguky" aria-labelledby="reviews-title">
+        <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)] flex flex-col gap-10">
+          <header class="flex flex-col items-center gap-4 text-center">
+            <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-accent before:size-[0.4rem] before:flex-none before:rounded-full before:bg-accent before:content-['']">Відгуки</p>
+            <h2 class="font-heading font-semibold tracking-[-0.01em] max-w-[22ch] text-section" id="reviews-title">Маленькі кроки — помітний результат</h2>
+            <p class="max-w-[34rem] text-ink-muted">Як люди планують заощадження з «Потоком монет».</p>
+            <p class="text-xs text-ink-muted">Приклади відгуків для макета: імена та історії вигадані.</p>
+          </header>
+
+          <div class="swiper reviews-swiper w-full">
+            <!-- Слайди будує js/data-render.js з data/data.json (fetch + async/await) -->
+            <div class="swiper-wrapper" data-render="reviews">
+              <div class="swiper-slide !h-auto" data-state="loading">
+                <p class="rounded-2xl border border-white/10 bg-inset p-7 text-sm text-ink-muted">Завантажуємо відгуки…</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Навігація винесена за межі .swiper і передана в конфігурацію через селектори -->
+          <div class="flex items-center justify-center gap-6">
+            <button class="reviews-prev grid size-11 cursor-pointer place-items-center rounded-full border border-white/15 bg-white/5 text-ink transition hover:border-accent hover:text-accent focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40" type="button" aria-label="Попередній відгук"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#arrow-left"></use></svg></button>
+            <div class="reviews-pagination !static !w-auto flex items-center gap-1"></div>
+            <button class="reviews-next grid size-11 cursor-pointer place-items-center rounded-full border border-white/15 bg-white/5 text-ink transition hover:border-accent hover:text-accent focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40" type="button" aria-label="Наступний відгук"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#arrow-right"></use></svg></button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- КОМПОНЕНТ: Footer -->
+    <footer class="border-t border-white/10 bg-footer pb-6 pt-12" id="kontakty">
+      <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)] grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-[minmax(0,1.5fr)_repeat(2,minmax(0,1fr))]">
+        <div class="flex flex-col items-start gap-4">
+          <a class="inline-flex items-center gap-3" href="index.html" aria-label="Потік монет — на головну">
+            <img class="size-10 max-sm:size-8" src="assets/icons/logo-mark.svg" alt="" width="40" height="40" />
+            <span class="whitespace-nowrap font-heading text-lg font-semibold">Потік монет</span>
+          </a>
+          <p class="max-w-72 text-sm text-ink-muted">Для спокійнішого сьогодні й впевненішого завтра.</p>
+        </div>
+
+        <nav aria-label="Навігація в підвалі">
+          <h2 class="mb-4 font-sans text-xs font-medium uppercase leading-[1.15] tracking-[0.08em] text-ink-muted">Сторінки</h2>
+          <ul class="flex flex-col gap-2">
+            <li><a class="text-sm transition-colors duration-150 hover:text-accent" href="index.html">Головна</a></li>
+            <li><a class="text-sm transition-colors duration-150 hover:text-accent" href="budget.html">Мій бюджет</a></li>
+            <li><a class="text-sm transition-colors duration-150 hover:text-accent" href="goal.html">Калькулятор цілі</a></li>
+            <li><a class="text-sm transition-colors duration-150 hover:text-accent" href="about.html">Про сервіс</a></li>
+            <li><a class="text-sm transition-colors duration-150 hover:text-accent" href="contacts.html">Контакти</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="mb-4 font-sans text-xs font-medium uppercase leading-[1.15] tracking-[0.08em] text-ink-muted">Контакти · приклад</h2>
+          <address class="not-italic">
+            <ul class="flex flex-col gap-2">
+              <li><a class="text-sm transition-colors duration-150 hover:text-accent" href="mailto:pryvit@potik.example">pryvit@potik.example</a></li>
+              <li><a class="text-sm transition-colors duration-150 hover:text-accent" href="mailto:spivpratsia@potik.example">spivpratsia@potik.example</a></li>
+            </ul>
+            <p class="mt-4 text-xs text-ink-muted">Ілюстративні адреси для макета, не діючі канали зв’язку.</p>
+          </address>
+        </div>
+      </div>
+
+      <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)]">
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
+          <p class="text-xs text-ink-muted"><small>© 2026 Потік монет · Концепція сервісу · Драпак О.Р., ПП-21</small></p>
+          <div class="flex flex-wrap gap-4">
+            <a class="text-xs underline underline-offset-[3px] transition-colors duration-150 hover:text-accent" href="contacts.html#zapytannia">Політика конфіденційності</a>
+            <a class="text-xs underline underline-offset-[3px] transition-colors duration-150 hover:text-accent" href="https://github.com/olehdrapakpp2025-cloud/potik-monet" target="_blank" rel="noopener noreferrer">Код на GitHub<span class="sr-only"> (відкриється в новій вкладці)</span></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

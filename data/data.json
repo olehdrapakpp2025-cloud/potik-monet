@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "note": "Демонстраційні дані «Потоку монет»: категорії, приклад місяця, відгуки й поради. Імена та історії вигадані.",
+  "categories": {
+    "expense": [
+      { "id": "food", "name": "Продукти" },
+      { "id": "housing", "name": "Житло й комуналка" },
+      { "id": "transport", "name": "Транспорт" },
+      { "id": "cafe", "name": "Кафе й доставка" },
+      { "id": "health", "name": "Здоров’я" },
+      { "id": "fun", "name": "Розваги" },
+      { "id": "clothes", "name": "Одяг" },
+      { "id": "telecom", "name": "Зв’язок та інтернет" },
+      { "id": "other", "name": "Інше" }
+    ],
+    "income": [
+      { "id": "salary", "name": "Зарплата" },
+      { "id": "side", "name": "Підробіток" },
+      { "id": "scholarship", "name": "Стипендія" },
+      { "id": "gift", "name": "Подарунки" },
+      { "id": "other-income", "name": "Інше" }
+    ]
+  },
+  "demoMonth": [
+    { "type": "income", "category": "salary", "amount": 28000, "day": 1, "note": "Зарплата за місяць" },
+    { "type": "income", "category": "side", "amount": 4500, "day": 12, "note": "Дизайн банера" },
+    { "type": "expense", "category": "housing", "amount": 7200, "day": 2, "note": "Оренда і комуналка" },
+    { "type": "expense", "category": "food", "amount": 2350, "day": 3, "note": "Супермаркет" },
+    { "type": "expense", "category": "transport", "amount": 640, "day": 4, "note": "Проїзний" },
+    { "type": "expense", "category": "cafe", "amount": 380, "day": 5, "note": "Кава з друзями" },
+    { "type": "expense", "category": "telecom", "amount": 450, "day": 6, "note": "Мобільний та інтернет" },
+    { "type": "expense", "category": "food", "amount": 1980, "day": 10, "note": "Продукти на тиждень" },
+    { "type": "expense", "category": "fun", "amount": 900, "day": 11, "note": "Кіно й концерт" },
+    { "type": "expense", "category": "health", "amount": 620, "day": 13, "note": "Аптека" },
+    { "type": "expense", "category": "cafe", "amount": 760, "day": 14, "note": "Доставка піци" },
+    { "type": "expense", "category": "clothes", "amount": 1650, "day": 15, "note": "Кросівки" },
+    { "type": "expense", "category": "food", "amount": 2100, "day": 17, "note": "Продукти" },
+    { "type": "expense", "category": "other", "amount": 300, "day": 18, "note": "Подарунок колезі" }
+  ],
+  "reviews": [
+    { "name": "Ірина К.", "role": "дизайнерка · відкладає на відпустку", "rating": 5, "initials": "ІК", "gradient": "from-accent to-sky-400", "text": "Побачила, що 1 500 ₴ на місяць — це відпустка вже наступного літа. Повзунок пояснює краще за будь-яку таблицю." },
+    { "name": "Андрій М.", "role": "інженер · подушка безпеки", "rating": 5, "initials": "АМ", "gradient": "from-emerald-400 to-teal-600", "text": "Поставили з дружиною по 3 000 ₴ на 24 місяці — і вперше маємо зрозумілий план, а не «колись відкладемо»." },
+    { "name": "Софія Л.", "role": "студентка · новий ноутбук", "rating": 5, "initials": "СЛ", "gradient": "from-violet-400 to-fuchsia-500", "text": "Відкладаю по 500 ₴ зі стипендії. Рядок «… ₴ на день» чудово мотивує не купувати зайву каву." },
+    { "name": "Олег Т.", "role": "підприємець · ремонт", "rating": 4, "initials": "ОТ", "gradient": "from-amber-300 to-orange-500", "text": "Подобається, що без реєстрації й без картки: покрутив повзунок і одразу зрозумів масштаб. Чекаю на мобільний застосунок." },
+    { "name": "Марта В.", "role": "вчителька · поїздка до Польщі", "rating": 5, "initials": "МВ", "gradient": "from-rose-400 to-pink-600", "text": "Курси НБУ поруч із сумою — зручно бачити, скільки це буде в злотих, ще до того, як купувати квитки." },
+    { "name": "Тарас Г.", "role": "розробник · навчання", "rating": 5, "initials": "ТГ", "gradient": "from-cyan-300 to-blue-500", "text": "Записав витрати за місяць — і з діаграми побачив, що доставка їжі з’їдає більше, ніж транспорт. Тепер ця різниця йде в подушку." }
+  ],
+  "tips": [
+    { "title": "Правило 50/30/20", "text": "Близько половини доходу — на обов’язкове, 30% — на бажане, 20% — у заощадження. Це орієнтир, а не закон." },
+    { "title": "Спершу заплати собі", "text": "Відкладай у день зарплати, а не в кінці місяця: тоді заощадження не залежать від того, що лишилось." },
+    { "title": "Подушка безпеки", "text": "Мета — 3–6 місячних витрат на окремому рахунку. Почни з одного місяця, далі нарощуй." }
+  ]
+}

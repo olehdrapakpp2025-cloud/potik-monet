@@ -83,7 +83,7 @@
     const touched = new Set();
 
     /* --- UI-стани полів --- */
-    const ERROR_CLASSES = ["border-red-500", "ring-2", "ring-red-500/30"];
+    const ERROR_CLASSES = ["border-danger", "ring-2", "ring-danger/30"];
     function showError(input, message) {
       input.classList.add(...ERROR_CLASSES);
       input.classList.remove("border-white/15");

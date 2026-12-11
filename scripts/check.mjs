@@ -9,7 +9,7 @@ const fail = (msg) => { console.error(`✗ ${msg}`); failed++; };
 
 // 1. Обов'язкові файли сайту
 const pages = readdirSync(".").filter((f) => f.endsWith(".html"));
-for (const f of ["index.html", "css/tailwind.css", "css/custom.css", "assets/icons/icons.svg", "robots.txt", "sitemap.xml"]) {
+for (const f of ["index.html", "budget.html", "goal.html", "about.html", "contacts.html", "data/data.json", "css/tailwind.css", "css/custom.css", "assets/icons/icons.svg", "robots.txt", "sitemap.xml"]) {
   existsSync(f) ? ok(`є ${f}`) : fail(`немає ${f}`);
 }
 
@@ -36,6 +36,8 @@ for (const f of pages) {
     [h1 === 1, `один h1 (знайдено ${h1})`],
     [!html.includes("cdn.tailwindcss.com"), "без Tailwind Play CDN"],
     [!/<script[^>]+src="https?:\/\/(?![^"]*integrity)[^"]*"(?![^>]*integrity)/.test(html), "CDN-скрипти з SRI"],
+    [/<meta property="og:image" content="https:\/\//.test(html), "og:image з абсолютною адресою"],
+    [/id="theme-toggle"/.test(html), "перемикач теми"],
   ];
   for (const [pass, name] of checks) pass ? ok(`${f}: ${name}`) : fail(`${f}: ${name}`);
 }

@@ -36,6 +36,45 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Самостійна робота: дизайн-токени двох тем. Значення — канали RGB для rgb(... / alpha).
+   Світла тема — за замовчуванням (і без JavaScript), темна — клас .dark на <html>. */
+:root {
+  color-scheme: light;
+  --c-page: 244 247 251;      /* #F4F7FB */
+  --c-inset: 255 255 255;     /* #FFFFFF */
+  --c-footer: 232 238 245;    /* #E8EEF5 */
+  --c-scrim: rgba(255, 255, 255, 0.92);
+  --c-overlay: 15 23 42;      /* накладки bg-white/5 → темні у світлій темі */
+  --c-accent: 0 115 95;       /* #00735F: 5,4:1 на фоні сторінки, білий текст на ньому 5,8:1 */
+  --c-accent-hover: 0 96 79;
+  --c-accent-pressed: 0 82 68;
+  --c-ink: 10 25 47;          /* #0A192F: 16,4:1 */
+  --c-ink-muted: 71 85 105;   /* #475569: 7,1:1 */
+  --c-onaccent: 255 255 255;
+  --c-danger: 185 28 28;      /* #B91C1C */
+  --c-success: 21 128 61;     /* #15803D */
+  --c-star: 180 83 9;         /* #B45309 */
+  --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+.dark {
+  color-scheme: dark;
+  --c-page: 10 25 47;         /* #0A192F — палітра Dark Fintech з ЛР №4 */
+  --c-inset: 7 18 31;         /* #07121F */
+  --c-footer: 6 16 33;        /* #061021 */
+  --c-scrim: rgba(7, 18, 31, 0.9);
+  --c-overlay: 255 255 255;
+  --c-accent: 0 245 196;      /* #00F5C4 */
+  --c-accent-hover: 51 247 208;
+  --c-accent-pressed: 0 201 160;
+  --c-ink: 255 255 255;
+  --c-ink-muted: 148 163 184; /* #94A3B8: 6,9:1 */
+  --c-onaccent: 10 25 47;
+  --c-danger: 248 113 113;    /* #F87171 */
+  --c-success: 74 222 128;    /* #4ADE80 */
+  --c-star: 252 211 77;       /* #FCD34D */
+  --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
 @tailwind base;
 @tailwind components;
 

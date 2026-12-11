@@ -96,8 +96,14 @@ document.addEventListener("DOMContentLoaded", () => {
       },
     });
   };
+  // Самостійна робота: слайди будує js/data-render.js з data.json — ініціалізуємо Swiper, коли вони готові
+  const reviewsReady = new Promise((resolve) => {
+    const wrapper = document.querySelector('[data-render="reviews"]');
+    if (!wrapper || wrapper.dataset.ready === "true") return resolve();
+    document.addEventListener("potik:reviews-ready", resolve, { once: true });
+  });
   whenNear(document.querySelector(".reviews-swiper"), () =>
-    loadLib("swiper").then(initSwiper).catch((error) => console.warn(error.message))
+    Promise.all([loadLib("swiper"), reviewsReady]).then(initSwiper).catch((error) => console.warn(error.message))
   );
 
   /* ---------- 2. Fancybox v5: галерея ---------- */
