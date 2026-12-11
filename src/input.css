@@ -1,0 +1,4 @@
+/* Вхідний файл Tailwind CLI → css/tailwind.css (npm run build:css) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
