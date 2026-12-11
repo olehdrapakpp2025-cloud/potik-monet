@@ -120,9 +120,14 @@
     setClasses(field.input, ERROR, [...NORMAL, ...SUCCESS]);
     field.input.setAttribute("aria-invalid", "true");
     field.error.replaceChildren();
-    const icon = document.createElement("i");
-    icon.className = "fa-solid fa-circle-exclamation mt-1 flex-none";
+    // ЛР №12: SVG-іконка зі спрайту замість шрифту Font Awesome
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("class", "icon mt-1 flex-none");
     icon.setAttribute("aria-hidden", "true");
+    icon.setAttribute("focusable", "false");
+    const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    use.setAttribute("href", "assets/icons/icons.svg#circle-exclamation");
+    icon.append(use);
     const text = document.createElement("span");
     text.textContent = message;
     field.error.append(icon, text);
