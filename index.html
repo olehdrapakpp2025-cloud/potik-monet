@@ -15,7 +15,12 @@
       content="Симулятор заощаджень на повзунках: обери суму й термін та побач результат одразу."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="assets/images/logo.png" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:url" content="https://potik-monet.vercel.app/" />
+    <!-- ЛР №12 (SEO): Open Graph вимагає абсолютної адреси зображення -->
+    <meta property="og:image" content="https://potik-monet.vercel.app/assets/images/logo.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href="https://potik-monet.vercel.app/" />
     <link rel="icon" href="assets/icons/logo-mark.svg" type="image/svg+xml" />
 
     <!-- Позначаємо наявність JS: мобільне меню згортається лише за його наявності -->
@@ -23,7 +28,12 @@
       document.documentElement.classList.add("js");
     </script>
 
-    <!-- Google Fonts: Inter (текст) + Montserrat (заголовки, як у логотипі) -->
+    <!-- ЛР №12: стилі сайту — зібраний Tailwind CLI файл (замість Play CDN, що компілював CSS у браузері) -->
+    <link rel="stylesheet" href="css/tailwind.css" />
+    <!-- Окремий файл користувацьких стилів (те, що неможливо виразити класами Tailwind) -->
+    <link rel="stylesheet" href="css/custom.css" />
+
+    <!-- Google Fonts: Inter (текст) + Montserrat (заголовки). Завантаження не блокує рендер, display=swap -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -39,78 +49,53 @@
       />
     </noscript>
 
-    <!-- Font Awesome 6: службові іконки інтерфейсу -->
+    <!-- ЛР №10 → ЛР №12: CSS плагінів потрібен лише секціям нижче першого екрана, тому він більше не блокує рендер.
+         Точні версії + SRI (integrity): браузер відкине файл, якщо CDN віддасть змінений вміст. -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css"
+      integrity="sha384-gAPqlBuTCdtVcYt9ocMOYWrnBZ4XSL6q+4eXqwNycOr4iFczhNKtnYhF3NEXJM51"
       crossorigin="anonymous"
-      referrerpolicy="no-referrer"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css"
+      integrity="sha384-qlUhevqmCF5AxtnfkF0zXJClBzA6GJuX/UrLejCfE61bBGt+zo/My0AJ+ojVmUSb"
+      crossorigin="anonymous"
+      media="print"
+      onload="this.media = 'all'"
     />
 
-    <!-- ЛР №10: CSS плагінів через CDN jsDelivr — у <head>, щоб слайдер і галерея не «стрибали» до ініціалізації (FOUC) -->
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
-
-    <!-- 1) Tailwind CSS: підключення через CDN (Play CDN, Tailwind v3) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 2) Налаштування теми Tailwind: дизайн-система ЛР №4 (кольори, шрифти, розміри) -->
-    <script>
-      tailwind.config = {
-        theme: {
-          // Брейкпоінти з ЛР №5 (mobile-first): sm — від 561 px, md — від 861 px
-          screens: {
-            sm: "561px",
-            md: "861px",
-          },
-          extend: {
-            colors: {
-              // Палітра Dark Fintech з ЛР №4
-              page: "#0A192F",
-              inset: "#07121F",
-              footer: "#061021",
-              scrim: "rgba(7, 18, 31, 0.9)",
-              accent: { DEFAULT: "#00F5C4", hover: "#33F7D0", pressed: "#00C9A0" },
-              ink: { DEFAULT: "#FFFFFF", muted: "#94A3B8", onaccent: "#0A192F" },
-            },
-            fontFamily: {
-              sans: ["Inter", "system-ui", "-apple-system", '"Segoe UI"', "sans-serif"],
-              heading: ["Montserrat", "Inter", "system-ui", "sans-serif"],
-            },
-            fontSize: {
-              // Висота рядка 1.6 — як у дизайн-системі ЛР №4
-              xs: ["0.75rem", { lineHeight: "1.6" }],
-              sm: ["0.875rem", { lineHeight: "1.6" }],
-              base: ["1rem", { lineHeight: "1.6" }],
-              lg: ["1.125rem", { lineHeight: "1.6" }],
-              "card-title": ["1.25rem", { lineHeight: "1.15" }],
-              section: ["clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem)", { lineHeight: "1.15" }],
-              hero: ["clamp(2.25rem, 1.2rem + 4.8vw, 4.5rem)", { lineHeight: "1.15", letterSpacing: "-0.02em" }],
-              figure: ["clamp(2.25rem, 1.5rem + 2.2vw, 3rem)", { lineHeight: "1.05" }],
-            },
-            spacing: {
-              section: "clamp(4rem, 3rem + 5vw, 7rem)",
-              header: "4.5rem",
-            },
-            // 1264 px = 1200 px контенту + 2 × 32 px відступів; video/map — зі змінних :root (css/custom.css)
-            maxWidth: { page: "1264px", video: "var(--video-max-width)", map: "var(--map-max-width)" },
-            height: { map: "var(--map-height)" },
-            borderRadius: { video: "var(--video-radius)", map: "var(--map-radius)" },
-            boxShadow: {
-              glow: "0 4px 12px rgba(0, 245, 196, 0.4)",
-              card: "0 12px 40px rgba(0, 0, 0, 0.25)",
-              video: "var(--video-shadow)",
-              map: "var(--map-shadow)",
-            },
-          },
-        },
-      };
-    </script>
-    <!-- 3) Окремий файл користувацьких стилів (те, що неможливо виразити класами Tailwind) -->
-    <link rel="stylesheet" href="css/custom.css" />
+    <!-- Усі скрипти з defer: завантажуються паралельно, виконуються по черзі після розбору HTML -->
     <script src="js/main.js" defer></script>
     <!-- ЛР №9: клієнтська валідація форми зворотного зв'язку -->
     <script src="js/validation.js" defer></script>
+    <!-- ЛР №10: JS-бібліотеки (Vanilla JS, без jQuery) через CDN -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"
+      integrity="sha384-2UI1PfnXFjVMQ7/ZDEF70CR943oH3v6uZrFQGGqJYlvhh4g6z6uVktxYbOlAczav"
+      crossorigin="anonymous"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js"
+      integrity="sha384-BodKYo5iRmFaqEaP1o8AAu9hCHqLvNhSWEg12QF1IjPnl1SgsrwQMSMKUB4POJ18"
+      crossorigin="anonymous"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"
+      integrity="sha384-cMrTlShXEGSdSFA359p+3aVUxK/R+0TAfbRZMcTlAn8yqzxEDj05QsS65nTFMMj4"
+      crossorigin="anonymous"
+      defer
+    ></script>
+    <!-- Об'єкти конфігурації та ініціалізація плагінів -->
+    <script src="js/plugins.js" defer></script>
+    <!-- ЛР №11: інтерактивний віджет «Калькулятор цілі» -->
+    <script src="js/widget.js" defer></script>
   </head>
 
   <body class="selection:bg-accent selection:text-ink-onaccent bg-page font-sans text-base font-normal leading-[1.6] text-ink antialiased">
@@ -222,11 +207,11 @@
           >
             <header class="flex flex-wrap items-center justify-between gap-4">
               <h2 class="font-heading font-semibold tracking-[-0.01em] flex items-center gap-3 text-card-title" id="simulator-title">
-                <span class="inline-grid size-8 flex-none place-items-center rounded-lg border border-accent/35 bg-accent/10 text-sm text-accent" aria-hidden="true"><i class="fa-solid fa-calculator"></i></span>
+                <span class="inline-grid size-8 flex-none place-items-center rounded-lg border border-accent/35 bg-accent/10 text-sm text-accent" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#calculator"></use></svg></span>
                 Симулятор заощаджень
               </h2>
               <p class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-ink-muted">
-                <i class="fa-regular fa-calendar text-[0.875rem] text-accent" aria-hidden="true"></i>
+                <svg class="icon text-[0.875rem] text-accent" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#calendar"></use></svg>
                 <span>План на <span id="badge-term">12 місяців</span></span>
               </p>
             </header>
@@ -264,7 +249,7 @@
                 </fieldset>
 
                 <p class="flex items-center gap-3 rounded-xl bg-white/5 px-4 py-3 text-sm text-ink-muted">
-                  <i class="fa-solid fa-wand-magic-sparkles flex-none text-[1.25rem] text-accent" aria-hidden="true"></i>
+                  <svg class="icon flex-none text-[1.25rem] text-accent" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#wand-magic-sparkles"></use></svg>
                   <span>
                     Усього <strong class="font-semibold text-ink" id="per-day">67&nbsp;₴ на день</strong> — і ціль уже ближче.
                   </span>
@@ -277,7 +262,7 @@
                 role="group"
                 aria-labelledby="result-label"
               >
-                <img class="result-art" src="assets/images/hero.webp" alt="" width="1344" height="768" />
+                <img class="result-art" src="assets/images/hero.webp" srcset="assets/images/hero-672.webp 672w, assets/images/hero.webp 1344w" sizes="(max-width: 860px) 100vw, 480px" alt="" width="1344" height="768" fetchpriority="low" decoding="async" />
                 <div class="flex w-full flex-col gap-2 p-6">
                   <p class="text-sm text-ink-muted" id="result-label">
                     За <span id="result-term">12 місяців</span> ти відкладеш
@@ -297,7 +282,7 @@
           <div class="mt-12 flex flex-col items-center gap-4 text-center">
             <a class="inline-flex cursor-pointer items-center justify-center gap-3 rounded-xl border border-transparent text-sm font-semibold leading-tight transition duration-150 bg-accent px-8 py-4 text-ink-onaccent hover:-translate-y-1 hover:bg-accent-hover hover:shadow-glow active:translate-y-0.5 active:bg-accent-pressed active:shadow-none max-sm:w-full" href="#cta">
               Почати заощаджувати
-              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#arrow-right"></use></svg>
             </a>
             <p class="text-xs text-ink-muted">Без складних таблиць. Без зайвих обіцянок.</p>
           </div>
@@ -475,7 +460,7 @@
               <a class="group block overflow-hidden rounded-2xl border border-white/10 bg-inset transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-glow focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40" href="assets/gallery/simulator-default.webp" data-fancybox="potik-gallery" data-caption="Симулятор: 2 000 ₴ щомісяця → 24 000 ₴ за рік">
                 <span class="relative block aspect-[16/10] overflow-hidden">
                   <img class="size-full object-cover object-top transition duration-500 group-hover:scale-[1.04]" src="assets/gallery/simulator-default-thumb.webp" alt="Симулятор заощаджень: 2 000 гривень щомісяця, 24 000 гривень за 12 місяців" width="640" height="400" loading="lazy" decoding="async" />
-                  <span class="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-page/80 text-accent opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                  <span class="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-page/80 text-accent opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#magnifying-glass-plus"></use></svg></span>
                 </span>
                 <span class="block px-5 py-4 text-sm text-ink-muted">Симулятор заощаджень</span>
               </a>
@@ -484,7 +469,7 @@
               <a class="group block overflow-hidden rounded-2xl border border-white/10 bg-inset transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-glow focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40" href="assets/gallery/simulator-5000.webp" data-fancybox="potik-gallery" data-caption="Повзунок на 5 000 ₴ — результат оновлюється одразу">
                 <span class="relative block aspect-[16/10] overflow-hidden">
                   <img class="size-full object-cover object-top transition duration-500 group-hover:scale-[1.04]" src="assets/gallery/simulator-5000-thumb.webp" alt="Симулятор із сумою 5 000 гривень на місяць і результатом 60 000 гривень" width="640" height="400" loading="lazy" decoding="async" />
-                  <span class="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-page/80 text-accent opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                  <span class="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-page/80 text-accent opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#magnifying-glass-plus"></use></svg></span>
                 </span>
                 <span class="block px-5 py-4 text-sm text-ink-muted">Миттєвий перерахунок</span>
               </a>
@@ -493,7 +478,7 @@
               <a class="group block overflow-hidden rounded-2xl border border-white/10 bg-inset transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-glow focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40" href="assets/gallery/how-it-works.webp" data-fancybox="potik-gallery" data-caption="Три прості кроки: бачиш картину, налаштовуєш, заощаджуєш">
                 <span class="relative block aspect-[16/10] overflow-hidden">
                   <img class="size-full object-cover object-top transition duration-500 group-hover:scale-[1.04]" src="assets/gallery/how-it-works-thumb.webp" alt="Розділ «Як це працює» з трьома картками кроків" width="640" height="400" loading="lazy" decoding="async" />
-                  <span class="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-page/80 text-accent opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                  <span class="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-page/80 text-accent opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#magnifying-glass-plus"></use></svg></span>
                 </span>
                 <span class="block px-5 py-4 text-sm text-ink-muted">Як це працює</span>
               </a>
@@ -502,7 +487,7 @@
               <a class="group block overflow-hidden rounded-2xl border border-white/10 bg-inset transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-glow focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40" href="assets/gallery/nbu-rates.webp" data-fancybox="potik-gallery" data-caption="Інформер з офіційними курсами НБУ та еквівалентом плану у валюті">
                 <span class="relative block aspect-[16/10] overflow-hidden">
                   <img class="size-full object-cover object-top transition duration-500 group-hover:scale-[1.04]" src="assets/gallery/nbu-rates-thumb.webp" alt="Інформер «Офіційний курс НБУ» з курсами долара, євро та злотого" width="640" height="400" loading="lazy" decoding="async" />
-                  <span class="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-page/80 text-accent opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                  <span class="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-page/80 text-accent opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#magnifying-glass-plus"></use></svg></span>
                 </span>
                 <span class="block px-5 py-4 text-sm text-ink-muted">Курси НБУ</span>
               </a>
@@ -511,7 +496,7 @@
               <a class="group block overflow-hidden rounded-2xl border border-white/10 bg-inset transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-glow focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40" href="assets/gallery/feedback-form.webp" data-fancybox="potik-gallery" data-caption="Форма зворотного зв’язку зі станами валідації (ЛР №9)">
                 <span class="relative block aspect-[16/10] overflow-hidden">
                   <img class="size-full object-cover object-top transition duration-500 group-hover:scale-[1.04]" src="assets/gallery/feedback-form-thumb.webp" alt="Форма «Напиши нам» з зеленими й червоними станами полів" width="640" height="400" loading="lazy" decoding="async" />
-                  <span class="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-page/80 text-accent opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                  <span class="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-page/80 text-accent opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#magnifying-glass-plus"></use></svg></span>
                 </span>
                 <span class="block px-5 py-4 text-sm text-ink-muted">Форма зворотного зв’язку</span>
               </a>
@@ -520,7 +505,7 @@
               <a class="group block overflow-hidden rounded-2xl border border-white/10 bg-inset transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-glow focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40" href="assets/gallery/simulator-mobile.webp" data-fancybox="potik-gallery" data-caption="Мобільна версія: симулятор на екрані 390 px">
                 <span class="relative block aspect-[16/10] overflow-hidden">
                   <img class="size-full object-cover object-top transition duration-500 group-hover:scale-[1.04]" src="assets/gallery/simulator-mobile-thumb.webp" alt="Симулятор заощаджень на мобільному екрані" width="640" height="400" loading="lazy" decoding="async" />
-                  <span class="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-page/80 text-accent opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                  <span class="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-page/80 text-accent opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#magnifying-glass-plus"></use></svg></span>
                 </span>
                 <span class="block px-5 py-4 text-sm text-ink-muted">Мобільна версія</span>
               </a>
@@ -578,7 +563,7 @@
 
           <div class="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
             <article class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-card backdrop-blur-xl flex flex-col gap-4 md:row-span-2">
-              <span class="inline-grid flex-none place-items-center size-10 rounded-xl border-0 bg-accent text-base text-ink-onaccent" aria-hidden="true"><i class="fa-solid fa-chart-pie"></i></span>
+              <span class="inline-grid flex-none place-items-center size-10 rounded-xl border-0 bg-accent text-base text-ink-onaccent" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#chart-pie"></use></svg></span>
               <h3 class="font-heading font-semibold tracking-[-0.01em] mb-2 mt-2 text-card-title">Бюджет без здогадок</h3>
               <p class="max-w-[34rem] text-ink-muted">
                 Доходи, витрати й залишок — в одній картині. Легко помітити, де є простір для заощаджень.
@@ -621,7 +606,7 @@
 
             <article class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-card backdrop-blur-xl flex flex-col gap-6">
               <header class="flex items-start gap-4">
-                <span class="inline-grid flex-none place-items-center size-10 rounded-xl border-0 bg-accent text-base text-ink-onaccent" aria-hidden="true"><i class="fa-solid fa-flag"></i></span>
+                <span class="inline-grid flex-none place-items-center size-10 rounded-xl border-0 bg-accent text-base text-ink-onaccent" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#flag"></use></svg></span>
                 <div>
                   <h3 class="font-heading font-semibold tracking-[-0.01em] mb-2 text-card-title">Цілі стають ближчими</h3>
                   <p class="max-w-[34rem] text-ink-muted">Бачиш не лише бажану суму, а й те, скільки вже вдалося відкласти.</p>
@@ -629,15 +614,15 @@
               </header>
               <div class="rounded-xl bg-white/5 p-4">
                 <div class="mb-2 flex justify-between gap-4 text-xs">
-                  <label class="font-semibold" for="goal-progress">Фінансова подушка</label>
+                  <label class="font-semibold" for="demo-goal-progress">Фінансова подушка</label>
                   <span class="whitespace-nowrap text-accent">12&nbsp;000 / 24&nbsp;000&nbsp;₴</span>
                 </div>
-                <progress class="goal-progress block w-full" id="goal-progress" value="12000" max="24000">50%</progress>
+                <progress class="goal-progress block w-full" id="demo-goal-progress" value="12000" max="24000">50%</progress>
               </div>
             </article>
 
             <article class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-card backdrop-blur-xl flex items-center gap-4">
-              <span class="inline-grid flex-none place-items-center size-10 rounded-xl border-0 bg-accent text-base text-ink-onaccent" aria-hidden="true"><i class="fa-solid fa-sliders"></i></span>
+              <span class="inline-grid flex-none place-items-center size-10 rounded-xl border-0 bg-accent text-base text-ink-onaccent" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#sliders"></use></svg></span>
               <div>
                 <h3 class="font-heading font-semibold tracking-[-0.01em] mb-2 text-card-title">Життя змінюється. План теж.</h3>
                 <p class="max-w-[34rem] text-ink-muted">
@@ -749,7 +734,7 @@
             <div class="swiper-wrapper">
               <div class="swiper-slide !h-auto">
                 <figure class="flex h-full flex-col gap-6 rounded-2xl border border-white/10 bg-inset p-7 transition-colors duration-300 hover:border-accent/35">
-                  <p class="flex gap-1 text-sm text-amber-300" role="img" aria-label="Оцінка 5 з 5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></p>
+                  <p class="flex gap-1 text-sm text-amber-300" role="img" aria-label="Оцінка 5 з 5"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg></p>
                   <blockquote class="flex-1 text-ink/90"><p>«Побачила, що 1 500 ₴ на місяць — це відпустка вже наступного літа. Повзунок пояснює краще за будь-яку таблицю.»</p></blockquote>
                   <figcaption class="flex items-center gap-4">
                     <span class="grid size-12 flex-none place-items-center rounded-full bg-gradient-to-br from-accent to-sky-400 font-heading text-sm font-semibold text-ink-onaccent" aria-hidden="true">ІК</span>
@@ -759,7 +744,7 @@
               </div>
               <div class="swiper-slide !h-auto">
                 <figure class="flex h-full flex-col gap-6 rounded-2xl border border-white/10 bg-inset p-7 transition-colors duration-300 hover:border-accent/35">
-                  <p class="flex gap-1 text-sm text-amber-300" role="img" aria-label="Оцінка 5 з 5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></p>
+                  <p class="flex gap-1 text-sm text-amber-300" role="img" aria-label="Оцінка 5 з 5"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg></p>
                   <blockquote class="flex-1 text-ink/90"><p>«Поставили з дружиною по 3 000 ₴ на 24 місяці — і вперше маємо зрозумілий план, а не «колись відкладемо».»</p></blockquote>
                   <figcaption class="flex items-center gap-4">
                     <span class="grid size-12 flex-none place-items-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 font-heading text-sm font-semibold text-ink-onaccent" aria-hidden="true">АМ</span>
@@ -769,7 +754,7 @@
               </div>
               <div class="swiper-slide !h-auto">
                 <figure class="flex h-full flex-col gap-6 rounded-2xl border border-white/10 bg-inset p-7 transition-colors duration-300 hover:border-accent/35">
-                  <p class="flex gap-1 text-sm text-amber-300" role="img" aria-label="Оцінка 5 з 5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></p>
+                  <p class="flex gap-1 text-sm text-amber-300" role="img" aria-label="Оцінка 5 з 5"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg></p>
                   <blockquote class="flex-1 text-ink/90"><p>«Відкладаю по 500 ₴ зі стипендії. Рядок «… ₴ на день» чудово мотивує не купувати зайву каву.»</p></blockquote>
                   <figcaption class="flex items-center gap-4">
                     <span class="grid size-12 flex-none place-items-center rounded-full bg-gradient-to-br from-violet-400 to-fuchsia-500 font-heading text-sm font-semibold text-ink-onaccent" aria-hidden="true">СЛ</span>
@@ -779,7 +764,7 @@
               </div>
               <div class="swiper-slide !h-auto">
                 <figure class="flex h-full flex-col gap-6 rounded-2xl border border-white/10 bg-inset p-7 transition-colors duration-300 hover:border-accent/35">
-                  <p class="flex gap-1 text-sm text-amber-300" role="img" aria-label="Оцінка 4 з 5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star text-ink-muted/50"></i></p>
+                  <p class="flex gap-1 text-sm text-amber-300" role="img" aria-label="Оцінка 4 з 5"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg><svg class="icon text-ink-muted/50" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star-regular"></use></svg></p>
                   <blockquote class="flex-1 text-ink/90"><p>«Подобається, що без реєстрації й без картки: покрутив повзунок і одразу зрозумів масштаб. Чекаю на мобільний застосунок.»</p></blockquote>
                   <figcaption class="flex items-center gap-4">
                     <span class="grid size-12 flex-none place-items-center rounded-full bg-gradient-to-br from-amber-300 to-orange-500 font-heading text-sm font-semibold text-ink-onaccent" aria-hidden="true">ОТ</span>
@@ -789,7 +774,7 @@
               </div>
               <div class="swiper-slide !h-auto">
                 <figure class="flex h-full flex-col gap-6 rounded-2xl border border-white/10 bg-inset p-7 transition-colors duration-300 hover:border-accent/35">
-                  <p class="flex gap-1 text-sm text-amber-300" role="img" aria-label="Оцінка 5 з 5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></p>
+                  <p class="flex gap-1 text-sm text-amber-300" role="img" aria-label="Оцінка 5 з 5"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg></p>
                   <blockquote class="flex-1 text-ink/90"><p>«Курси НБУ поруч із сумою — зручно бачити, скільки це буде в злотих, ще до того, як купувати квитки.»</p></blockquote>
                   <figcaption class="flex items-center gap-4">
                     <span class="grid size-12 flex-none place-items-center rounded-full bg-gradient-to-br from-rose-400 to-pink-600 font-heading text-sm font-semibold text-ink-onaccent" aria-hidden="true">МВ</span>
@@ -799,7 +784,7 @@
               </div>
               <div class="swiper-slide !h-auto">
                 <figure class="flex h-full flex-col gap-6 rounded-2xl border border-white/10 bg-inset p-7 transition-colors duration-300 hover:border-accent/35">
-                  <p class="flex gap-1 text-sm text-amber-300" role="img" aria-label="Оцінка 5 з 5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></p>
+                  <p class="flex gap-1 text-sm text-amber-300" role="img" aria-label="Оцінка 5 з 5"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#star"></use></svg></p>
                   <blockquote class="flex-1 text-ink/90"><p>«Чесно написано, що відсотки не враховуються. Простий інструмент, який не обіцяє зайвого, — тому й довіряю.»</p></blockquote>
                   <figcaption class="flex items-center gap-4">
                     <span class="grid size-12 flex-none place-items-center rounded-full bg-gradient-to-br from-cyan-300 to-blue-500 font-heading text-sm font-semibold text-ink-onaccent" aria-hidden="true">ТГ</span>
@@ -812,9 +797,9 @@
 
           <!-- Навігація винесена за межі .swiper і передана в конфігурацію через селектори -->
           <div class="flex items-center justify-center gap-6">
-            <button class="reviews-prev grid size-11 cursor-pointer place-items-center rounded-full border border-white/15 bg-white/5 text-ink transition hover:border-accent hover:text-accent focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40" type="button"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+            <button class="reviews-prev grid size-11 cursor-pointer place-items-center rounded-full border border-white/15 bg-white/5 text-ink transition hover:border-accent hover:text-accent focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#arrow-left"></use></svg></button>
             <div class="reviews-pagination !static !w-auto flex items-center gap-1"></div>
-            <button class="reviews-next grid size-11 cursor-pointer place-items-center rounded-full border border-white/15 bg-white/5 text-ink transition hover:border-accent hover:text-accent focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40" type="button"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            <button class="reviews-next grid size-11 cursor-pointer place-items-center rounded-full border border-white/15 bg-white/5 text-ink transition hover:border-accent hover:text-accent focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#arrow-right"></use></svg></button>
           </div>
         </div>
       </section>
@@ -829,7 +814,7 @@
 
             <!-- Додаткова, дотична до розділу інформація → <aside> -->
             <aside class="flex max-w-96 items-start gap-3 text-xs text-ink-muted" aria-label="Примітка про концепцію сервісу">
-              <i class="fa-solid fa-shield-halved flex-none text-[1.25rem] text-accent" aria-hidden="true"></i>
+              <svg class="icon flex-none text-[1.25rem] text-accent" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#shield-halved"></use></svg>
               <p>Прозорість важливіша за гучні обіцянки. Тут показано концепцію майбутнього сервісу.</p>
             </aside>
           </div>
@@ -876,7 +861,7 @@
             <h2 class="font-heading font-semibold tracking-[-0.01em] max-w-[18ch] text-section max-md:max-w-none" id="feedback-title">Напиши нам</h2>
             <p class="max-w-[26rem] text-ink-muted">Не знайшов відповіді в запитаннях? Залиш повідомлення — ми відповімо протягом одного робочого дня.</p>
             <p class="flex max-w-[26rem] items-start gap-3 text-xs text-ink-muted">
-              <i class="fa-solid fa-circle-info mt-0.5 flex-none text-accent" aria-hidden="true"></i>
+              <svg class="icon mt-0.5 flex-none text-accent" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#circle-info"></use></svg>
               <span>Поля з позначкою <span class="text-accent" aria-hidden="true">*</span> обов’язкові. Це навчальний макет: дані перевіряються в браузері й нікуди не надсилаються.</span>
             </p>
           </header>
@@ -890,7 +875,7 @@
                 <label class="text-sm font-medium" for="username">Ім’я <span class="text-accent" aria-hidden="true">*</span></label>
                 <div class="relative">
                   <input class="field-control block min-h-12 w-full rounded-xl border border-white/15 bg-page px-4 py-3 pr-11 text-base text-ink placeholder:text-ink-muted/60 transition-colors duration-150 hover:border-white/30 focus:outline-none focus-visible:border-accent focus-visible:ring-4 focus-visible:ring-accent/25" type="text" id="username" name="username" autocomplete="name" required minlength="2" maxlength="50" aria-describedby="usernameHint usernameError" aria-invalid="false" />
-                  <i class="field-ok fa-solid fa-circle-check pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 text-green-500" aria-hidden="true"></i>
+                  <svg class="field-ok icon pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 text-green-500" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#circle-check"></use></svg>
                 </div>
                 <p class="text-xs text-ink-muted" id="usernameHint">Наприклад: Олена або Ірина-Марія</p>
                 <p class="field-error hidden items-start gap-2 text-sm text-red-400" id="usernameError" aria-live="polite"></p>
@@ -901,7 +886,7 @@
                 <label class="text-sm font-medium" for="email">Електронна пошта <span class="text-accent" aria-hidden="true">*</span></label>
                 <div class="relative">
                   <input class="field-control block min-h-12 w-full rounded-xl border border-white/15 bg-page px-4 py-3 pr-11 text-base text-ink placeholder:text-ink-muted/60 transition-colors duration-150 hover:border-white/30 focus:outline-none focus-visible:border-accent focus-visible:ring-4 focus-visible:ring-accent/25" type="email" id="email" name="email" autocomplete="email" inputmode="email" spellcheck="false" required maxlength="254" aria-describedby="emailHint emailError" aria-invalid="false" />
-                  <i class="field-ok fa-solid fa-circle-check pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 text-green-500" aria-hidden="true"></i>
+                  <svg class="field-ok icon pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 text-green-500" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#circle-check"></use></svg>
                 </div>
                 <p class="text-xs text-ink-muted" id="emailHint">Наприклад: user@gmail.com</p>
                 <p class="field-error hidden items-start gap-2 text-sm text-red-400" id="emailError" aria-live="polite"></p>
@@ -912,7 +897,7 @@
                 <label class="text-sm font-medium" for="phone">Телефон <span class="text-accent" aria-hidden="true">*</span></label>
                 <div class="relative">
                   <input class="field-control block min-h-12 w-full rounded-xl border border-white/15 bg-page px-4 py-3 pr-11 text-base text-ink placeholder:text-ink-muted/60 transition-colors duration-150 hover:border-white/30 focus:outline-none focus-visible:border-accent focus-visible:ring-4 focus-visible:ring-accent/25" type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required maxlength="20" pattern="\+380\d{9}" aria-describedby="phoneHint phoneError" aria-invalid="false" />
-                  <i class="field-ok fa-solid fa-circle-check pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 text-green-500" aria-hidden="true"></i>
+                  <svg class="field-ok icon pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 text-green-500" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#circle-check"></use></svg>
                 </div>
                 <p class="text-xs text-ink-muted" id="phoneHint">Формат: +380XXXXXXXXX, наприклад +380501234567</p>
                 <p class="field-error hidden items-start gap-2 text-sm text-red-400" id="phoneError" aria-live="polite"></p>
@@ -957,7 +942,7 @@
               <p class="text-xs text-ink-muted" id="formStatus" role="status" aria-live="polite"></p>
               <button class="inline-flex min-h-12 cursor-pointer items-center justify-center gap-3 rounded-xl border border-transparent bg-accent px-8 py-3 text-sm font-semibold leading-tight text-ink-onaccent transition duration-150 hover:-translate-y-1 hover:bg-accent-hover hover:shadow-glow focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-inset active:translate-y-0.5 active:bg-accent-pressed active:shadow-none disabled:cursor-wait disabled:opacity-60 max-sm:w-full" type="submit" id="submitBtn">
                 Надіслати
-                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#paper-plane"></use></svg>
               </button>
             </div>
           </form>
@@ -967,7 +952,7 @@
       <!-- Модальне вікно успіху: нативний <dialog> + showModal() дає фокус-пастку, Esc і inert-фон -->
       <dialog class="m-auto w-[min(28rem,calc(100%-2rem))] rounded-3xl border border-accent/35 bg-inset p-0 text-ink shadow-card backdrop:bg-black/70 backdrop:backdrop-blur-sm" id="successModal" aria-labelledby="successTitle" aria-describedby="successText">
         <div class="flex flex-col items-center gap-4 p-8 text-center" data-modal-card>
-          <span class="grid size-14 place-items-center rounded-full bg-green-500/15 text-2xl text-green-400" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+          <span class="grid size-14 place-items-center rounded-full bg-green-500/15 text-2xl text-green-400" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#check"></use></svg></span>
           <h2 class="font-heading text-card-title font-semibold" id="successTitle">Дякуємо, <span id="successName">друже</span>!</h2>
           <p class="text-sm text-ink-muted" id="successText">
             Форма успішно пройшла клієнтську валідацію. Це демонстрація успішного надсилання: сервер не підключено, тому дані нікуди не передаються.
@@ -987,7 +972,7 @@
             <div class="mt-8 flex flex-wrap items-center justify-center gap-4 max-sm:flex-col">
               <a class="inline-flex cursor-pointer items-center justify-center gap-3 rounded-xl border border-transparent text-sm font-semibold leading-tight transition duration-150 bg-accent px-8 py-4 text-ink-onaccent hover:-translate-y-1 hover:bg-accent-hover hover:shadow-glow active:translate-y-0.5 active:bg-accent-pressed active:shadow-none max-sm:w-full" href="#symuliator">
                 Налаштувати план
-                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#arrow-right"></use></svg>
               </a>
               <a class="inline-flex cursor-pointer items-center justify-center gap-3 rounded-xl border px-6 py-3 text-sm font-semibold leading-tight transition duration-150 border-accent text-accent hover:bg-accent/10 active:bg-accent/30 max-sm:px-4 max-sm:w-full" href="#zvorotnyi-zviazok">Є запитання?</a>
             </div>
@@ -1070,13 +1055,5 @@
       </div>
     </footer>
 
-    <!-- ЛР №10: JS-бібліотеки (Vanilla JS, без jQuery) через CDN — у кінці <body>, щоб не блокувати рендер сторінки -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
-    <!-- Об'єкти конфігурації та ініціалізація плагінів -->
-    <script src="js/plugins.js"></script>
-    <!-- ЛР №11: інтерактивний віджет «Калькулятор цілі» -->
-    <script src="js/widget.js"></script>
   </body>
 </html>
