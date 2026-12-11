@@ -62,19 +62,7 @@
     <script src="js/main.js" defer></script>
     <!-- ЛР №9: клієнтська валідація форми зворотного зв'язку -->
     <script src="js/validation.js" defer></script>
-    <!-- ЛР №10: JS-бібліотеки (Vanilla JS, без jQuery) через CDN -->
-    <script
-      src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"
-      integrity="sha384-2UI1PfnXFjVMQ7/ZDEF70CR943oH3v6uZrFQGGqJYlvhh4g6z6uVktxYbOlAczav"
-      crossorigin="anonymous"
-      defer
-    ></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js"
-      integrity="sha384-BodKYo5iRmFaqEaP1o8AAu9hCHqLvNhSWEg12QF1IjPnl1SgsrwQMSMKUB4POJ18"
-      crossorigin="anonymous"
-      defer
-    ></script>
+    <!-- ЛР №10: Typed.js потрібен у hero одразу; Swiper і Fancybox js/plugins.js завантажує ліниво (ЛР №12) -->
     <script
       src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"
       integrity="sha384-cMrTlShXEGSdSFA359p+3aVUxK/R+0TAfbRZMcTlAn8yqzxEDj05QsS65nTFMMj4"
@@ -251,7 +239,7 @@
                 role="group"
                 aria-labelledby="result-label"
               >
-                <img class="result-art" src="assets/images/hero.webp" srcset="assets/images/hero-672.webp 672w, assets/images/hero.webp 1344w" sizes="(max-width: 860px) 100vw, 480px" alt="" width="1344" height="768" fetchpriority="low" decoding="async" />
+                <img class="result-art" src="assets/images/hero.webp" srcset="assets/images/hero-672.webp 672w, assets/images/hero-960.webp 960w, assets/images/hero.webp 1344w" sizes="(max-width: 860px) 100vw, 480px" alt="" width="1344" height="768" fetchpriority="low" decoding="async" />
                 <div class="flex w-full flex-col gap-2 p-6">
                   <p class="text-sm text-ink-muted" id="result-label">
                     За <span id="result-term">12 місяців</span> ти відкладеш
@@ -786,9 +774,9 @@
 
           <!-- Навігація винесена за межі .swiper і передана в конфігурацію через селектори -->
           <div class="flex items-center justify-center gap-6">
-            <button class="reviews-prev grid size-11 cursor-pointer place-items-center rounded-full border border-white/15 bg-white/5 text-ink transition hover:border-accent hover:text-accent focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#arrow-left"></use></svg></button>
+            <button class="reviews-prev grid size-11 cursor-pointer place-items-center rounded-full border border-white/15 bg-white/5 text-ink transition hover:border-accent hover:text-accent focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40" type="button" aria-label="Попередній відгук"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#arrow-left"></use></svg></button>
             <div class="reviews-pagination !static !w-auto flex items-center gap-1"></div>
-            <button class="reviews-next grid size-11 cursor-pointer place-items-center rounded-full border border-white/15 bg-white/5 text-ink transition hover:border-accent hover:text-accent focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#arrow-right"></use></svg></button>
+            <button class="reviews-next grid size-11 cursor-pointer place-items-center rounded-full border border-white/15 bg-white/5 text-ink transition hover:border-accent hover:text-accent focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/40" type="button" aria-label="Наступний відгук"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#arrow-right"></use></svg></button>
           </div>
         </div>
       </section>

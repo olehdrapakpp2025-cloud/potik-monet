@@ -2,8 +2,54 @@
    1) Swiper.js 11 — слайдер відгуків;
    2) Fancybox v5 — галерея інтерфейсу (лайтбокс);
    3) Typed.js 2 — ефект друкування в hero.
-   Усі бібліотеки на чистому JS (без jQuery). Скрипт стоїть у кінці <body>,
-   а ініціалізація обгорнута в DOMContentLoaded. */
+   Усі бібліотеки на чистому JS (без jQuery).
+   ЛР №12: Swiper і Fancybox більше не завантажуються разом зі сторінкою. Їхні секції далеко
+   внизу, тому скрипт бібліотеки підтягується, коли секція наближається до екрана
+   (IntersectionObserver, запас 600 px) — це прибрало ~75 КБ JS з першого завантаження. */
+
+const LIBS = {
+  swiper: {
+    src: "https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js",
+    integrity: "sha384-2UI1PfnXFjVMQ7/ZDEF70CR943oH3v6uZrFQGGqJYlvhh4g6z6uVktxYbOlAczav",
+  },
+  fancybox: {
+    src: "https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js",
+    integrity: "sha384-BodKYo5iRmFaqEaP1o8AAu9hCHqLvNhSWEg12QF1IjPnl1SgsrwQMSMKUB4POJ18",
+  },
+};
+
+/* Завантаження скрипта один раз; повертає Promise. SRI перевіряє цілісність файлу з CDN. */
+const loaded = {};
+function loadLib(name) {
+  if (!loaded[name]) {
+    loaded[name] = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = LIBS[name].src;
+      script.integrity = LIBS[name].integrity;
+      script.crossOrigin = "anonymous";
+      script.onload = resolve;
+      script.onerror = () => reject(new Error(`Не вдалося завантажити ${name}`));
+      document.head.append(script);
+    });
+  }
+  return loaded[name];
+}
+
+/* Викликає init, коли елемент наближається до області перегляду */
+function whenNear(element, init) {
+  if (!element) return;
+  if (!("IntersectionObserver" in window)) return void init();
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect();
+        init();
+      }
+    },
+    { rootMargin: "600px 0px" }
+  );
+  observer.observe(element);
+}
 
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
@@ -12,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- 1. Swiper.js: відгуки ---------- */
-  if (typeof Swiper !== "undefined" && document.querySelector(".reviews-swiper")) {
+  const initSwiper = () => {
     new Swiper(".reviews-swiper", {
       loop: true, // після останнього слайда — знову перший
       speed: 600, // тривалість анімації переходу, мс
@@ -49,11 +95,15 @@ document.addEventListener("DOMContentLoaded", () => {
         containerRoleDescriptionMessage: "карусель відгуків",
       },
     });
-  }
+  };
+  whenNear(document.querySelector(".reviews-swiper"), () =>
+    loadLib("swiper").then(initSwiper).catch((error) => console.warn(error.message))
+  );
 
   /* ---------- 2. Fancybox v5: галерея ---------- */
-  if (typeof Fancybox !== "undefined") {
-    Fancybox.bind('[data-fancybox="potik-gallery"]', {
+  const GALLERY = '[data-fancybox="potik-gallery"]';
+  const initFancybox = () => {
+    Fancybox.bind(GALLERY, {
       Carousel: {
         transition: "fade", // плавне згасання між знімками
       },
@@ -88,7 +138,19 @@ document.addEventListener("DOMContentLoaded", () => {
         GOTO: "Перейти до фото %d",
       },
     });
-  }
+  };
+  const galleryReady = () => loadLib("fancybox").then(initFancybox);
+  let galleryPromise = null;
+  const ensureGallery = () => (galleryPromise ||= galleryReady());
+  const firstGalleryLink = document.querySelector(GALLERY);
+  whenNear(firstGalleryLink, () => ensureGallery().catch((error) => console.warn(error.message)));
+  // Клік раніше, ніж бібліотека встигла завантажитись: чекаємо на неї й відкриваємо той самий знімок.
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest(GALLERY);
+    if (!link || typeof Fancybox !== "undefined") return;
+    event.preventDefault();
+    ensureGallery().then(() => link.click()).catch(() => { window.location.href = link.href; });
+  });
 
   /* ---------- 3. Typed.js: «Відкладай на …» ---------- */
   const typedTarget = document.getElementById("typed-goal");
