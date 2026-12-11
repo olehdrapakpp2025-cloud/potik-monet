@@ -252,17 +252,6 @@ details[open] > .faq-question::after {
   font-family: Inter, system-ui, sans-serif;
 }
 
-/* ---------- ЛР №12: SVG-іконки зі спрайту assets/icons/icons.svg (замість шрифту Font Awesome) ---------- */
-.icon {
-  display: inline-block;
-  flex: none;
-  width: 1em;
-  height: 1em;
-  vertical-align: -0.125em;
-  fill: currentColor;
-  overflow: visible;
-}
-
 /* ЛР №12: секції нижче першого екрана браузер не верстає й не малює, доки вони не наблизяться до viewport.
    contain-intrinsic-size: auto запам'ятовує реальну висоту, тож прокрутка не «стрибає». */
 .cv-auto {

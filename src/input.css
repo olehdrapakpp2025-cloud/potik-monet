@@ -38,4 +38,18 @@
 
 @tailwind base;
 @tailwind components;
+
+/* ЛР №12: SVG-іконки зі спрайту assets/icons/icons.svg (замість шрифту Font Awesome).
+   У шарі components, щоб утиліти (hidden, size-*, flex-none) мали пріоритет над цими правилами. */
+@layer components {
+  .icon {
+    display: inline-block;
+    flex: none;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    fill: currentColor;
+    overflow: visible;
+  }
+}
 @tailwind utilities;
