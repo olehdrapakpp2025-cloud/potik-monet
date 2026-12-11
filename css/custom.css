@@ -7,9 +7,10 @@
    ========================================================================== */
 
 :root {
-  --accent: #00f5c4;
-  --track: rgba(255, 255, 255, 0.14);
-  --glow: 0 4px 12px rgba(0, 245, 196, 0.4);
+  /* Самостійна робота: кольори беруться з токенів теми (src/input.css) */
+  --accent: rgb(var(--c-accent));
+  --track: rgb(var(--c-overlay) / 0.14);
+  --glow: 0 4px 12px rgb(var(--c-accent) / 0.4);
   --range-track-height: 6px;
   --range-thumb-size: 22px;
   --donut-ring-width: 0.8rem;
@@ -46,19 +47,19 @@
 /* Ореоли фону секцій */
 .hero-glow {
   background:
-    radial-gradient(60% 45% at 50% 0%, rgba(0, 245, 196, 0.1), transparent 70%),
-    radial-gradient(35% 35% at 92% 38%, rgba(0, 245, 196, 0.06), transparent 70%);
+    radial-gradient(60% 45% at 50% 0%, rgb(var(--c-accent) / 0.1), transparent 70%),
+    radial-gradient(35% 35% at 92% 38%, rgb(var(--c-accent) / 0.06), transparent 70%);
 }
 
 .cta-glow {
   background:
-    radial-gradient(55% 90% at 50% 120%, rgba(0, 245, 196, 0.22), transparent 70%),
-    radial-gradient(40% 60% at 85% -10%, rgba(0, 245, 196, 0.1), transparent 70%);
-  box-shadow: 0 0 60px rgba(0, 245, 196, 0.08);
+    radial-gradient(55% 90% at 50% 120%, rgb(var(--c-accent) / 0.22), transparent 70%),
+    radial-gradient(40% 60% at 85% -10%, rgb(var(--c-accent) / 0.1), transparent 70%);
+  box-shadow: 0 0 60px rgb(var(--c-accent) / 0.08);
 }
 
 .benefits-glow {
-  background: radial-gradient(45% 55% at 88% 55%, rgba(0, 245, 196, 0.09), transparent 70%);
+  background: radial-gradient(45% 55% at 88% 55%, rgb(var(--c-accent) / 0.09), transparent 70%);
 }
 
 /* Повзунок симулятора (--fill виставляє js/main.js) */
@@ -116,12 +117,12 @@
 }
 
 .range:focus-visible::-webkit-slider-thumb {
-  outline: 3px solid #fff;
+  outline: 3px solid rgb(var(--c-ink));
   outline-offset: 3px;
 }
 
 .range:focus-visible::-moz-range-thumb {
-  outline: 3px solid #fff;
+  outline: 3px solid rgb(var(--c-ink));
   outline-offset: 3px;
 }
 
@@ -145,7 +146,7 @@
 
 /* Діаграма бюджету: 22 000 / 2 000 / 6 000 з 30 000 ₴ */
 .donut {
-  background: conic-gradient(#00f5c4 0 73.33%, #fff 0 80%, #94a3b8 0 100%);
+  background: conic-gradient(rgb(var(--c-accent)) 0 73.33%, rgb(var(--c-ink)) 0 80%, rgb(var(--c-ink-muted)) 0 100%);
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--donut-ring-width)), #000 calc(100% - var(--donut-ring-width) + 1px));
   mask: radial-gradient(farthest-side, transparent calc(100% - var(--donut-ring-width)), #000 calc(100% - var(--donut-ring-width) + 1px));
 }
@@ -212,9 +213,9 @@ details[open] > .faq-question::after {
 
 /* Swiper: кольори пагінації через CSS-змінні бібліотеки */
 .reviews-section {
-  --swiper-theme-color: #00f5c4;
-  --swiper-pagination-color: #00f5c4;
-  --swiper-pagination-bullet-inactive-color: #94a3b8;
+  --swiper-theme-color: rgb(var(--c-accent));
+  --swiper-pagination-color: rgb(var(--c-accent));
+  --swiper-pagination-bullet-inactive-color: rgb(var(--c-ink-muted));
   --swiper-pagination-bullet-inactive-opacity: 0.4;
   --swiper-pagination-bullet-size: 10px;
   --swiper-pagination-bullet-horizontal-gap: 5px;
@@ -228,7 +229,7 @@ details[open] > .faq-question::after {
   border-radius: 999px;
 }
 .reviews-section .swiper-pagination-bullet:focus-visible {
-  outline: 3px solid #00f5c4;
+  outline: 3px solid rgb(var(--c-accent));
   outline-offset: 3px;
 }
 .reviews-prev.swiper-button-disabled,
@@ -239,14 +240,14 @@ details[open] > .faq-question::after {
 
 /* Typed.js: курсор у кольорі акценту */
 .typed-cursor {
-  color: #00f5c4;
+  color: rgb(var(--c-accent));
   font-weight: 400;
 }
 
 /* Fancybox: фон і акцент у стилі сайту */
 .fancybox__container {
-  --fancybox-bg: rgba(6, 16, 33, 0.94);
-  --fancybox-accent-color: #00f5c4;
+  --fancybox-bg: rgba(6, 16, 33, 0.94); /* лайтбокс темний в обох темах */
+  --fancybox-accent-color: rgb(var(--c-accent));
 }
 .fancybox__caption {
   font-family: Inter, system-ui, sans-serif;

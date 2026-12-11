@@ -94,8 +94,8 @@
   /* ---------- 3. UI-стани поля ---------- */
 
   const NORMAL = ["border-white/15"];
-  const ERROR = ["border-red-500", "ring-2", "ring-red-500/30"];
-  const SUCCESS = ["border-green-500"];
+  const ERROR = ["border-danger", "ring-2", "ring-danger/30"];
+  const SUCCESS = ["border-success"];
 
   const fields = {
     username: { input: form.elements.username, validate: () => validateName(form.elements.username.value) },
@@ -174,7 +174,7 @@
   const updateCounter = () => {
     const length = fields.message.input.value.length;
     counter.textContent = `${length} / ${LIMITS.messageMax}`;
-    counter.classList.toggle("text-red-400", length > LIMITS.messageMax - 50);
+    counter.classList.toggle("text-danger", length > LIMITS.messageMax - 50);
   };
 
   form.addEventListener("input", (event) => {
@@ -252,14 +252,14 @@
     if (invalid.length > 0) {
       const count = invalid.length;
       statusEl.textContent = `Перевірте ${count} ${plural(count, "поле", "поля", "полів")} з помилками.`;
-      statusEl.classList.add("text-red-400");
+      statusEl.classList.add("text-danger");
       fields[invalid[0]].input.focus(); // фокус на перше поле з помилкою
       return;
     }
 
     isSubmitting = true;
     submitBtn.disabled = true;
-    statusEl.classList.remove("text-red-400");
+    statusEl.classList.remove("text-danger");
     statusEl.textContent = "Перевіряємо дані…";
 
     // Імітація відповіді сервера. Справжнього надсилання немає: бекенд не підключено.

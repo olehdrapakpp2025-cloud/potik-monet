@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none">
+  <!-- Ілюстрація «порожній бюджет»: згенеровано ШІ (Claude) як SVG-код за промптом зі звіту самостійної роботи -->
+  <ellipse cx="120" cy="142" rx="92" ry="10" fill="#64748B" opacity=".18"/>
+  <rect x="44" y="46" width="128" height="84" rx="16" fill="#0E7C68"/>
+  <rect x="44" y="46" width="128" height="26" rx="13" fill="#11957D"/>
+  <rect x="132" y="78" width="52" height="30" rx="10" fill="#0B6455"/>
+  <circle cx="150" cy="93" r="6" fill="#7FF3DA"/>
+  <path d="M58 60h60" stroke="#BDF7EA" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+  <!-- монети, що «втікають» у потік -->
+  <circle cx="190" cy="40" r="16" fill="#F5B83D"/>
+  <circle cx="190" cy="40" r="10.5" stroke="#B9770E" stroke-width="2.5"/>
+  <path d="M187 34h7m-7 6h6m-6 6h7" stroke="#B9770E" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="212" cy="74" r="11" fill="#F7C95E"/>
+  <circle cx="212" cy="74" r="7" stroke="#B9770E" stroke-width="2"/>
+  <circle cx="34" cy="38" r="9" fill="#F7C95E" opacity=".85"/>
+  <!-- маленька діаграма-смужки -->
+  <rect x="58" y="84" width="12" height="32" rx="4" fill="#7FF3DA"/>
+  <rect x="76" y="96" width="12" height="20" rx="4" fill="#7FF3DA" opacity=".75"/>
+  <rect x="94" y="90" width="12" height="26" rx="4" fill="#7FF3DA" opacity=".55"/>
+  <rect x="112" y="104" width="12" height="12" rx="4" fill="#7FF3DA" opacity=".4"/>
+  <path d="M30 120c18-10 30 6 46-4" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/>
+  <path d="M204 118l6-6m0 6l-6-6" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+</svg>

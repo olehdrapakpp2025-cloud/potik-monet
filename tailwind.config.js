@@ -3,6 +3,8 @@
  *  (npm run build:css) замість Play CDN, який компілював стилі в браузері. */
 module.exports = {
   content: ["./*.html", "./js/**/*.js"],
+  // Перемикач теми ставить клас dark на <html> (js/theme.js)
+  darkMode: "class",
   theme: {
     // Брейкпоінти з ЛР №5 (mobile-first): sm — від 561 px, md — від 861 px
     screens: {
@@ -10,14 +12,29 @@ module.exports = {
       md: "861px",
     },
     extend: {
+      // Самостійна робота: кольори — CSS-змінні (значення для світлої й темної тем у src/input.css),
+      // тож ті самі класи bg-page, text-ink, text-accent працюють в обох темах.
+      // white перевизначено як «колір накладок»: bg-white/5, border-white/10 у світлій темі стають темними.
       colors: {
-        // Палітра Dark Fintech з ЛР №4
-        page: "#0A192F",
-        inset: "#07121F",
-        footer: "#061021",
-        scrim: "rgba(7, 18, 31, 0.9)",
-        accent: { DEFAULT: "#00F5C4", hover: "#33F7D0", pressed: "#00C9A0" },
-        ink: { DEFAULT: "#FFFFFF", muted: "#94A3B8", onaccent: "#0A192F" },
+        page: "rgb(var(--c-page) / <alpha-value>)",
+        inset: "rgb(var(--c-inset) / <alpha-value>)",
+        footer: "rgb(var(--c-footer) / <alpha-value>)",
+        scrim: "var(--c-scrim)",
+        white: "rgb(var(--c-overlay) / <alpha-value>)",
+        accent: {
+          DEFAULT: "rgb(var(--c-accent) / <alpha-value>)",
+          hover: "rgb(var(--c-accent-hover) / <alpha-value>)",
+          pressed: "rgb(var(--c-accent-pressed) / <alpha-value>)",
+        },
+        // Статусні кольори: свої значення для кожної теми, щоб текст мав контраст ≥ 4,5:1
+        danger: "rgb(var(--c-danger) / <alpha-value>)",
+        success: "rgb(var(--c-success) / <alpha-value>)",
+        star: "rgb(var(--c-star) / <alpha-value>)",
+        ink: {
+          DEFAULT: "rgb(var(--c-ink) / <alpha-value>)",
+          muted: "rgb(var(--c-ink-muted) / <alpha-value>)",
+          onaccent: "rgb(var(--c-onaccent) / <alpha-value>)",
+        },
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "-apple-system", '"Segoe UI"', "sans-serif"],
@@ -43,8 +60,8 @@ module.exports = {
       height: { map: "var(--map-height)" },
       borderRadius: { video: "var(--video-radius)", map: "var(--map-radius)" },
       boxShadow: {
-        glow: "0 4px 12px rgba(0, 245, 196, 0.4)",
-        card: "0 12px 40px rgba(0, 0, 0, 0.25)",
+        glow: "0 4px 12px rgb(var(--c-accent) / 0.4)",
+        card: "var(--shadow-card)",
         video: "var(--video-shadow)",
         map: "var(--map-shadow)",
       },

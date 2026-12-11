@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth scroll-pt-[5.5rem]">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мій бюджет: облік доходів і витрат за категоріями — Потік монет</title>
+    <meta name="description" content="Записуй доходи й витрати, дивись діаграму витрат за категоріями, залишок і норму заощаджень за місяць. Дані зберігаються лише у твоєму браузері." />
+    <meta name="theme-color" content="#F4F7FB" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0A192F" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://potik-monet.vercel.app/budget.html" />
+    <!-- Open Graph: картка посилання в соцмережах і месенджерах -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:site_name" content="Потік монет" />
+    <meta property="og:title" content="Мій бюджет: облік доходів і витрат за категоріями — Потік монет" />
+    <meta property="og:description" content="Записуй доходи й витрати, дивись діаграму витрат за категоріями, залишок і норму заощаджень за місяць. Дані зберігаються лише у твоєму браузері." />
+    <meta property="og:url" content="https://potik-monet.vercel.app/budget.html" />
+    <meta property="og:image" content="https://potik-monet.vercel.app/assets/images/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Потік монет — розумне планування бюджету: доходи, витрати й цілі" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/icons/logo-mark.svg" type="image/svg+xml" />
+
+    <!-- Тема до першого кадру: збережений вибір або системна; без «спалаху» іншої теми (js/theme.js) -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        var saved = null;
+        try { saved = localStorage.getItem("potik-theme"); } catch (e) {}
+        if (saved === "dark" || (saved !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches)) root.classList.add("dark");
+      })();
+    </script>
+
+    <!-- Стилі: зібраний Tailwind CLI (npm run build:css) + власні стилі -->
+    <link rel="stylesheet" href="css/tailwind.css" />
+    <link rel="stylesheet" href="css/custom.css" />
+    <!-- Шрифти зі свого домену (@font-face у css/tailwind.css) -->
+    <link rel="preload" href="assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/montserrat-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script src="js/data-render.js" defer></script>
+    <!-- Головний віджет самостійної роботи: облік доходів і витрат -->
+    <script src="js/budget.js" defer></script>
+    <!-- Спільні скрипти: тема, мобільне меню (+ симулятор і курси НБУ на головній) -->
+    <script src="js/theme.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <!-- Vercel Web Analytics: анонімна статистика відвідувань без cookie.
+         Підключається лише на домені Vercel — на GitHub Pages, Netlify і localhost скрипта немає (не буде 404) -->
+    <script>
+      if (/\.vercel\.app$/.test(location.hostname)) {
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        var va = document.createElement("script");
+        va.src = "/_vercel/insights/script.js";
+        va.defer = true;
+        document.head.appendChild(va);
+      }
+    </script>
+  </head>
+
+  <body class="selection:bg-accent selection:text-ink-onaccent bg-page font-sans text-base font-normal leading-[1.6] text-ink antialiased">
+    <!-- Посилання для користувачів клавіатури та скрінрідерів -->
+    <a
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-ink-onaccent"
+      href="#main"
+      >Перейти до основного вмісту</a
+    >
+
+    <!-- КОМПОНЕНТ: Header / Navbar (спільний для 5 сторінок) -->
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-page/80 backdrop-blur-lg" id="pochatok">
+      <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)] flex min-h-header flex-wrap items-center gap-4">
+        <div class="flex flex-1 items-center gap-3 max-md:mr-auto max-md:flex-none">
+          <a class="inline-flex items-center gap-3" href="index.html" aria-label="Потік монет — на головну">
+            <img class="size-10 max-sm:size-8" src="assets/icons/logo-mark.svg" alt="" width="40" height="40" />
+            <span class="whitespace-nowrap font-heading text-lg font-semibold max-[380px]:text-base">Потік монет</span>
+          </a>
+        </div>
+
+        <nav
+          class="max-md:order-3 max-md:basis-full [.js_&]:max-md:data-[open=false]:hidden"
+          id="primary-nav"
+          data-open="false"
+          aria-label="Головна навігація"
+        >
+          <ul class="flex items-center gap-6 max-md:flex-col max-md:items-stretch max-md:gap-0 max-md:pb-4">
+            <li>
+              <a class="inline-block py-2 text-sm text-ink-muted transition-colors duration-150 hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink max-md:block max-md:rounded-lg max-md:px-4 max-md:py-3 max-md:hover:bg-white/5" href="index.html">Головна</a>
+            </li>
+            <li>
+              <a class="inline-block py-2 text-sm text-ink-muted transition-colors duration-150 hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink max-md:block max-md:rounded-lg max-md:px-4 max-md:py-3 max-md:hover:bg-white/5" href="budget.html" aria-current="page">Мій бюджет</a>
+            </li>
+            <li>
+              <a class="inline-block py-2 text-sm text-ink-muted transition-colors duration-150 hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink max-md:block max-md:rounded-lg max-md:px-4 max-md:py-3 max-md:hover:bg-white/5" href="goal.html">Калькулятор цілі</a>
+            </li>
+            <li>
+              <a class="inline-block py-2 text-sm text-ink-muted transition-colors duration-150 hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink max-md:block max-md:rounded-lg max-md:px-4 max-md:py-3 max-md:hover:bg-white/5" href="about.html">Про сервіс</a>
+            </li>
+            <li>
+              <a class="inline-block py-2 text-sm text-ink-muted transition-colors duration-150 hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink max-md:block max-md:rounded-lg max-md:px-4 max-md:py-3 max-md:hover:bg-white/5" href="contacts.html">Контакти</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="flex flex-1 items-center justify-end gap-3 max-md:flex-none max-[380px]:gap-2">
+          <!-- Перемикач теми: стан — aria-pressed, вибір зберігається в localStorage (js/theme.js) -->
+          <button
+            class="grid size-11 cursor-pointer place-items-center rounded-xl border border-white/10 bg-white/5 text-ink transition-colors duration-150 hover:border-accent/50 hover:text-accent"
+            type="button"
+            id="theme-toggle"
+            aria-pressed="false"
+            aria-label="Темна тема"
+            title="Перемкнути тему"
+          >
+            <svg class="icon dark:hidden" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#moon"></use></svg>
+            <svg class="icon hidden dark:inline-block" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#sun"></use></svg>
+          </button>
+          <button
+            class="group hidden size-11 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-xl border border-white/10 bg-white/5 p-0 [.js_&]:max-md:inline-flex"
+            type="button"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            aria-label="Відкрити меню"
+          >
+            <span class="h-0.5 w-5 rounded-full bg-ink transition duration-[250ms] group-aria-expanded:translate-y-[7px] group-aria-expanded:rotate-45" aria-hidden="true"></span>
+            <span class="h-0.5 w-5 rounded-full bg-ink transition duration-150 group-aria-expanded:opacity-0" aria-hidden="true"></span>
+            <span class="h-0.5 w-5 rounded-full bg-ink transition duration-[250ms] group-aria-expanded:-translate-y-[7px] group-aria-expanded:-rotate-45" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <!-- САМОСТІЙНА РОБОТА. КОМПОНЕНТ: «Мій бюджет» — облік доходів і витрат (варіант 10 «Розумний бюджет»).
+           Логіка, валідація й захист від Edge Cases — js/budget.js; категорії й приклад — data/data.json -->
+      <section class="hero-glow pb-section pt-[clamp(2.5rem,1rem+6vw,5rem)]" id="biudzhet" aria-labelledby="budget-title" data-budget>
+        <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)] flex flex-col gap-10">
+          <header class="flex flex-col items-start gap-4">
+            <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-accent before:size-[0.4rem] before:flex-none before:rounded-full before:bg-accent before:content-['']">Мій бюджет</p>
+            <h1 class="font-heading max-w-[24ch] text-section font-semibold tracking-[-0.01em]" id="budget-title">Куди йдуть твої гроші цього місяця?</h1>
+            <p class="max-w-[42rem] text-lg text-ink-muted">Записуй доходи й витрати — підсумки, залишок і діаграма витрат за категоріями перераховуються одразу.</p>
+            <p class="flex max-w-[42rem] items-start gap-3 text-xs text-ink-muted">
+              <svg class="icon mt-0.5 text-accent" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#shield-halved"></use></svg>
+              <span>Записи зберігаються лише в цьому браузері (localStorage) і нікуди не надсилаються. Очистиш дані сайту — записи зникнуть.</span>
+            </p>
+          </header>
+
+          <div class="grid grid-cols-1 items-start gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <!-- Форма нової операції -->
+            <form class="flex flex-col gap-5 rounded-3xl border border-white/10 bg-inset p-[clamp(1.25rem,4vw,2rem)] shadow-card" id="budget-form" novalidate aria-labelledby="budget-form-title">
+              <h2 class="font-heading text-card-title font-semibold" id="budget-form-title">Нова операція</h2>
+
+              <fieldset class="flex min-w-0 flex-col gap-2 border-0 p-0">
+                <legend class="mb-2 text-sm font-medium">Тип</legend>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <input class="peer sr-only" type="radio" name="op-type" id="op-type-expense" value="expense" checked />
+                    <label class="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-ink-muted transition-colors duration-150 hover:bg-white/10 peer-checked:border-accent peer-checked:bg-accent peer-checked:font-semibold peer-checked:text-ink-onaccent peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-[3px] peer-focus-visible:outline-accent" for="op-type-expense"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#arrow-trend-down"></use></svg> Витрата</label>
+                  </div>
+                  <div>
+                    <input class="peer sr-only" type="radio" name="op-type" id="op-type-income" value="income" />
+                    <label class="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-ink-muted transition-colors duration-150 hover:bg-white/10 peer-checked:border-accent peer-checked:bg-accent peer-checked:font-semibold peer-checked:text-ink-onaccent peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-[3px] peer-focus-visible:outline-accent" for="op-type-income"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#arrow-trend-up"></use></svg> Дохід</label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="flex flex-col gap-2">
+                <label class="text-sm font-medium" for="op-category">Категорія</label>
+                <select class="block min-h-12 w-full rounded-xl border border-white/15 bg-page px-4 py-3 text-base text-ink placeholder:text-ink-muted/70 transition-colors duration-150 hover:border-white/30 focus:outline-none focus-visible:border-accent focus-visible:ring-4 focus-visible:ring-accent/25 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer" id="op-category" name="op-category" required disabled aria-describedby="error-op-category">
+                  <option value="">Завантаження категорій…</option>
+                </select>
+                <p class="hidden items-start gap-2 text-sm text-danger" id="error-op-category" aria-live="polite"></p>
+              </div>
+
+              <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div class="flex flex-col gap-2">
+                  <label class="text-sm font-medium" for="op-amount">Сума, ₴</label>
+                  <input class="block min-h-12 w-full rounded-xl border border-white/15 bg-page px-4 py-3 text-base text-ink placeholder:text-ink-muted/70 transition-colors duration-150 hover:border-white/30 focus:outline-none focus-visible:border-accent focus-visible:ring-4 focus-visible:ring-accent/25 disabled:cursor-not-allowed disabled:opacity-50" type="text" id="op-amount" name="op-amount" inputmode="decimal" autocomplete="off" required maxlength="12" placeholder="Наприклад, 250,50" aria-describedby="hint-op-amount error-op-amount" aria-invalid="false" />
+                  <p class="text-xs text-ink-muted" id="hint-op-amount">Від 0,01 до 1 000 000 ₴, до 2 знаків після коми</p>
+                  <p class="hidden items-start gap-2 text-sm text-danger" id="error-op-amount" aria-live="polite"></p>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <label class="text-sm font-medium" for="op-date">Дата</label>
+                  <input class="block min-h-12 w-full rounded-xl border border-white/15 bg-page px-4 py-3 text-base text-ink placeholder:text-ink-muted/70 transition-colors duration-150 hover:border-white/30 focus:outline-none focus-visible:border-accent focus-visible:ring-4 focus-visible:ring-accent/25 disabled:cursor-not-allowed disabled:opacity-50" type="date" id="op-date" name="op-date" required min="2020-01-01" aria-describedby="error-op-date" aria-invalid="false" />
+                  <p class="hidden items-start gap-2 text-sm text-danger" id="error-op-date" aria-live="polite"></p>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <div class="flex items-baseline justify-between gap-4">
+                  <label class="text-sm font-medium" for="op-note">Коментар <span class="font-normal text-ink-muted">(необов’язково)</span></label>
+                  <span class="text-xs tabular-nums text-ink-muted" id="op-note-counter">0 / 80</span>
+                </div>
+                <input class="block min-h-12 w-full rounded-xl border border-white/15 bg-page px-4 py-3 text-base text-ink placeholder:text-ink-muted/70 transition-colors duration-150 hover:border-white/30 focus:outline-none focus-visible:border-accent focus-visible:ring-4 focus-visible:ring-accent/25 disabled:cursor-not-allowed disabled:opacity-50" type="text" id="op-note" name="op-note" maxlength="80" autocomplete="off" placeholder="Наприклад, продукти на тиждень" aria-describedby="error-op-note" aria-invalid="false" />
+                <p class="hidden items-start gap-2 text-sm text-danger" id="error-op-note" aria-live="polite"></p>
+              </div>
+
+              <button class="inline-flex min-h-12 cursor-pointer items-center justify-center gap-3 rounded-xl border border-transparent bg-accent px-8 py-3 text-sm font-semibold text-ink-onaccent transition duration-150 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-glow active:translate-y-0.5 active:bg-accent-pressed disabled:cursor-not-allowed disabled:opacity-60" type="submit" id="op-submit" disabled>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#plus"></use></svg> Додати операцію
+              </button>
+              <p class="text-sm text-ink-muted" id="budget-status" role="status" aria-live="polite"></p>
+
+              <div class="flex flex-wrap gap-3 border-t border-white/10 pt-5">
+                <button class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-accent px-4 py-2 text-sm font-semibold text-accent transition hover:bg-accent/10 disabled:cursor-not-allowed disabled:opacity-50" type="button" id="budget-demo" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#wand-magic-sparkles"></use></svg> Заповнити прикладом</button>
+                <button class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-white/15 px-4 py-2 text-sm font-semibold text-ink-muted transition hover:border-danger hover:text-danger disabled:cursor-not-allowed disabled:opacity-50" type="button" id="budget-clear"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#trash-can"></use></svg> Очистити все</button>
+              </div>
+            </form>
+
+            <!-- Підсумки місяця -->
+            <div class="flex flex-col gap-6">
+              <section class="flex flex-col gap-5 rounded-3xl border border-accent/35 bg-white/5 p-[clamp(1.25rem,4vw,2rem)] shadow-card" aria-labelledby="budget-summary-title">
+                <header class="flex flex-wrap items-center justify-between gap-3">
+                  <h2 class="font-heading text-card-title font-semibold" id="budget-summary-title">Підсумки місяця</h2>
+                  <label class="sr-only" for="budget-month">Місяць</label>
+                  <select class="block min-h-11 cursor-pointer rounded-xl border border-white/15 bg-page px-3 py-2 text-sm text-ink focus:outline-none focus-visible:border-accent focus-visible:ring-4 focus-visible:ring-accent/25" id="budget-month"></select>
+                </header>
+                <dl class="grid grid-cols-2 gap-3 md:grid-cols-4" aria-live="polite">
+                  <div class="flex flex-col gap-1 rounded-2xl border border-white/10 bg-white/5 p-4"><dt class="text-xs text-ink-muted">Доходи</dt><dd class="font-heading text-lg font-semibold tabular-nums" id="sum-income">0 ₴</dd></div>
+                  <div class="flex flex-col gap-1 rounded-2xl border border-white/10 bg-white/5 p-4"><dt class="text-xs text-ink-muted">Витрати</dt><dd class="font-heading text-lg font-semibold tabular-nums" id="sum-expense">0 ₴</dd></div>
+                  <div class="flex flex-col gap-1 rounded-2xl border border-white/10 bg-white/5 p-4"><dt class="text-xs text-ink-muted">Залишок</dt><dd class="font-heading text-lg font-semibold tabular-nums" id="sum-balance">0 ₴</dd></div>
+                  <div class="flex flex-col gap-1 rounded-2xl border border-white/10 bg-white/5 p-4"><dt class="text-xs text-ink-muted">Норма заощаджень</dt><dd class="font-heading text-lg font-semibold tabular-nums" id="sum-rate">—</dd></div>
+                </dl>
+                <p class="rounded-xl bg-accent/10 px-4 py-3 text-sm" id="budget-insight">Додай перший дохід або витрату — тут з’явиться підказка.</p>
+              </section>
+
+              <section class="flex flex-col gap-4 rounded-3xl border border-white/10 bg-inset p-[clamp(1.25rem,4vw,2rem)] shadow-card" aria-labelledby="budget-chart-title">
+                <h2 class="font-heading text-card-title font-semibold" id="budget-chart-title">Витрати за категоріями</h2>
+                <!-- Горизонтальні смуги: довжина — сума, підпис — сума й частка від усіх витрат -->
+                <ol class="flex flex-col gap-4" id="budget-chart" aria-describedby="budget-chart-title"></ol>
+                <p class="text-sm text-ink-muted" id="budget-chart-empty">Витрат за цей місяць ще немає.</p>
+              </section>
+            </div>
+          </div>
+
+          <!-- Список операцій -->
+          <section class="flex flex-col gap-4" aria-labelledby="budget-list-title">
+            <header class="flex flex-wrap items-baseline justify-between gap-3">
+              <h2 class="font-heading text-card-title font-semibold" id="budget-list-title" tabindex="-1">Операції за місяць</h2>
+              <p class="text-sm text-ink-muted" id="budget-count">0 записів</p>
+            </header>
+            <ul class="flex flex-col gap-2" id="budget-list" role="list"></ul>
+            <div class="flex flex-col items-center gap-4 rounded-3xl border border-dashed border-white/15 p-8 text-center" id="budget-empty">
+              <img class="w-[min(100%,15rem)]" src="assets/images/budget-empty.svg" alt="" width="240" height="160" loading="lazy" />
+              <p class="max-w-[28rem] text-ink-muted">Записів за цей місяць немає. Додай операцію у формі або натисни «Заповнити прикладом», щоб побачити, як працює облік.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Перехід до інших інструментів -->
+      <section class="cv-auto pb-section" aria-labelledby="budget-next-title">
+        <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)]">
+          <div class="cta-glow relative isolate flex flex-col items-start gap-4 overflow-hidden rounded-3xl border border-accent/35 px-[clamp(1.5rem,5vw,3rem)] py-[clamp(2rem,5vw,3rem)] md:flex-row md:items-center md:justify-between">
+            <div class="flex flex-col gap-2">
+              <h2 class="font-heading text-card-title font-semibold" id="budget-next-title">Залишок є — постав йому ціль</h2>
+              <p class="max-w-[36rem] text-ink-muted">Калькулятор покаже, за скільки місяців накопичиш на відпустку чи подушку безпеки, якщо відкладати залишок.</p>
+            </div>
+            <a class="inline-flex min-h-12 cursor-pointer items-center justify-center gap-3 rounded-xl bg-accent px-8 py-3 text-sm font-semibold text-ink-onaccent transition duration-150 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-glow max-sm:w-full" href="goal.html">Порахувати ціль <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#arrow-right"></use></svg></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- КОМПОНЕНТ: Footer -->
+    <footer class="border-t border-white/10 bg-footer pb-6 pt-12" id="kontakty">
+      <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)] grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-[minmax(0,1.5fr)_repeat(2,minmax(0,1fr))]">
+        <div class="flex flex-col items-start gap-4">
+          <a class="inline-flex items-center gap-3" href="index.html" aria-label="Потік монет — на головну">
+            <img class="size-10 max-sm:size-8" src="assets/icons/logo-mark.svg" alt="" width="40" height="40" />
+            <span class="whitespace-nowrap font-heading text-lg font-semibold">Потік монет</span>
+          </a>
+          <p class="max-w-72 text-sm text-ink-muted">Для спокійнішого сьогодні й впевненішого завтра.</p>
+        </div>
+
+        <nav aria-label="Навігація в підвалі">
+          <h2 class="mb-4 font-sans text-xs font-medium uppercase leading-[1.15] tracking-[0.08em] text-ink-muted">Сторінки</h2>
+          <ul class="flex flex-col gap-2">
+            <li><a class="text-sm transition-colors duration-150 hover:text-accent" href="index.html">Головна</a></li>
+            <li><a class="text-sm transition-colors duration-150 hover:text-accent" href="budget.html">Мій бюджет</a></li>
+            <li><a class="text-sm transition-colors duration-150 hover:text-accent" href="goal.html">Калькулятор цілі</a></li>
+            <li><a class="text-sm transition-colors duration-150 hover:text-accent" href="about.html">Про сервіс</a></li>
+            <li><a class="text-sm transition-colors duration-150 hover:text-accent" href="contacts.html">Контакти</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="mb-4 font-sans text-xs font-medium uppercase leading-[1.15] tracking-[0.08em] text-ink-muted">Контакти · приклад</h2>
+          <address class="not-italic">
+            <ul class="flex flex-col gap-2">
+              <li><a class="text-sm transition-colors duration-150 hover:text-accent" href="mailto:pryvit@potik.example">pryvit@potik.example</a></li>
+              <li><a class="text-sm transition-colors duration-150 hover:text-accent" href="mailto:spivpratsia@potik.example">spivpratsia@potik.example</a></li>
+            </ul>
+            <p class="mt-4 text-xs text-ink-muted">Ілюстративні адреси для макета, не діючі канали зв’язку.</p>
+          </address>
+        </div>
+      </div>
+
+      <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)]">
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
+          <p class="text-xs text-ink-muted"><small>© 2026 Потік монет · Концепція сервісу · Драпак О.Р., ПП-21</small></p>
+          <div class="flex flex-wrap gap-4">
+            <a class="text-xs underline underline-offset-[3px] transition-colors duration-150 hover:text-accent" href="contacts.html#zapytannia">Політика конфіденційності</a>
+            <a class="text-xs underline underline-offset-[3px] transition-colors duration-150 hover:text-accent" href="https://github.com/olehdrapakpp2025-cloud/potik-monet" target="_blank" rel="noopener noreferrer">Код на GitHub<span class="sr-only"> (відкриється в новій вкладці)</span></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
