@@ -262,3 +262,10 @@ details[open] > .faq-question::after {
   fill: currentColor;
   overflow: visible;
 }
+
+/* ЛР №12: секції нижче першого екрана браузер не верстає й не малює, доки вони не наблизяться до viewport.
+   contain-intrinsic-size: auto запам'ятовує реальну висоту, тож прокрутка не «стрибає». */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}

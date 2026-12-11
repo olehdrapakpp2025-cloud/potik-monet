@@ -33,21 +33,10 @@
     <!-- Окремий файл користувацьких стилів (те, що неможливо виразити класами Tailwind) -->
     <link rel="stylesheet" href="css/custom.css" />
 
-    <!-- Google Fonts: Inter (текст) + Montserrat (заголовки). Завантаження не блокує рендер, display=swap -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media = 'all'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
+    <!-- ЛР №12: шрифти Inter і Montserrat — зі свого домену (@font-face у css/tailwind.css).
+         Preload кириличних файлів: браузер починає їх завантаження одночасно з CSS. -->
+    <link rel="preload" href="assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/montserrat-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- ЛР №10 → ЛР №12: CSS плагінів потрібен лише секціям нижче першого екрана, тому він більше не блокує рендер.
          Точні версії + SRI (integrity): браузер відкине файл, якщо CDN віддасть змінений вміст. -->
@@ -290,7 +279,7 @@
       </section>
 
       <!-- КОМПОНЕНТ: Steps (3 картки-кроки, CSS Grid) -->
-      <section class="py-section" id="yak-tse-pratsiuie" aria-labelledby="how-title">
+      <section class="cv-auto py-section" id="yak-tse-pratsiuie" aria-labelledby="how-title">
         <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)]">
           <header class="mb-12 flex flex-wrap items-end justify-between gap-x-8 gap-y-6">
             <div class="flex flex-col items-start gap-4">
@@ -350,7 +339,7 @@
 
       <!-- КОМПОНЕНТ: Video (адаптивний YouTube-ембеддинг) -->
       <!-- КОМПОНЕНТ: Калькулятор фінансової цілі (ЛР №11). Логіка й захист від Edge Cases — js/widget.js -->
-      <section class="pb-section" id="kalkuliator-tsili" aria-labelledby="goal-title">
+      <section class="cv-auto pb-section" id="kalkuliator-tsili" aria-labelledby="goal-title">
         <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)] flex flex-col gap-10">
           <header class="flex flex-col items-start gap-4">
             <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-accent before:size-[0.4rem] before:flex-none before:rounded-full before:bg-accent before:content-['']">Калькулятор цілі</p>
@@ -445,7 +434,7 @@
       </section>
 
       <!-- КОМПОНЕНТ: Галерея інтерфейсу (ЛР №10, Fancybox v5). Усі посилання з data-fancybox="potik-gallery" — один альбом -->
-      <section class="pb-section" id="galereia" aria-labelledby="gallery-title">
+      <section class="cv-auto pb-section" id="galereia" aria-labelledby="gallery-title">
         <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)] flex flex-col gap-10">
           <header class="flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between">
             <div class="flex flex-col items-start gap-4">
@@ -514,7 +503,7 @@
         </div>
       </section>
 
-      <section class="py-section" id="video" aria-labelledby="video-title">
+      <section class="cv-auto py-section" id="video" aria-labelledby="video-title">
         <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)] flex flex-col items-center gap-10">
           <header class="flex flex-col items-center gap-4 text-center">
             <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-accent before:size-[0.4rem] before:flex-none before:rounded-full before:bg-accent before:content-['']">Відео</p>
@@ -553,7 +542,7 @@
       </section>
 
       <!-- КОМПОНЕНТ: Bento (переваги, CSS Grid) -->
-      <section class="benefits-glow py-section" id="perevahy" aria-labelledby="benefits-title">
+      <section class="cv-auto benefits-glow py-section" id="perevahy" aria-labelledby="benefits-title">
         <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)]">
           <header class="mb-12 flex flex-col items-center gap-4 text-center">
             <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-accent before:size-[0.4rem] before:flex-none before:rounded-full before:bg-accent before:content-['']">Переваги</p>
@@ -636,7 +625,7 @@
       </section>
 
       <!-- КОМПОНЕНТ: Informer — офіційні курси НБУ (динамічний віджет, дані підтягує js/main.js) -->
-      <aside class="py-section" id="kursy" aria-labelledby="rates-title">
+      <aside class="cv-auto py-section" id="kursy" aria-labelledby="rates-title">
         <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)] grid grid-cols-[minmax(0,1fr)] items-center gap-x-[clamp(2rem,6vw,5rem)] gap-y-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div class="flex flex-col items-start gap-4">
             <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-accent before:size-[0.4rem] before:flex-none before:rounded-full before:bg-accent before:content-['']">Курси валют</p>
@@ -686,7 +675,7 @@
       </aside>
 
       <!-- КОМПОНЕНТ: Trust — принципи сервісу (лише те, що можна перевірити в макеті) -->
-      <section class="pb-section" id="dovira" aria-labelledby="trust-title">
+      <section class="cv-auto pb-section" id="dovira" aria-labelledby="trust-title">
         <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)]">
           <header class="mb-12 flex flex-col items-center gap-4 text-center">
             <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-accent before:size-[0.4rem] before:flex-none before:rounded-full before:bg-accent before:content-['']">Довіра</p>
@@ -721,7 +710,7 @@
       </section>
 
       <!-- КОМПОНЕНТ: Відгуки (ЛР №10, Swiper.js 11). Ініціалізація — js/plugins.js -->
-      <section class="reviews-section pb-section" id="vidguky" aria-labelledby="reviews-title">
+      <section class="cv-auto reviews-section pb-section" id="vidguky" aria-labelledby="reviews-title">
         <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)] flex flex-col gap-10">
           <header class="flex flex-col items-center gap-4 text-center">
             <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-accent before:size-[0.4rem] before:flex-none before:rounded-full before:bg-accent before:content-['']">Відгуки</p>
@@ -805,7 +794,7 @@
       </section>
 
       <!-- КОМПОНЕНТ: FAQ (акордеон на нативних <details>) -->
-      <section class="py-section" id="zapytannia" aria-labelledby="faq-title">
+      <section class="cv-auto py-section" id="zapytannia" aria-labelledby="faq-title">
         <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)] grid grid-cols-[minmax(0,1fr)] items-start gap-x-[clamp(2rem,6vw,5rem)] gap-y-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div class="flex flex-col items-start gap-4">
             <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-accent before:size-[0.4rem] before:flex-none before:rounded-full before:bg-accent before:content-['']">Запитання й відповіді</p>
@@ -854,7 +843,7 @@
       </section>
 
       <!-- КОМПОНЕНТ: Форма зворотного зв'язку (ЛР №9). Валідація — js/validation.js -->
-      <section class="pb-section" id="zvorotnyi-zviazok" aria-labelledby="feedback-title">
+      <section class="cv-auto pb-section" id="zvorotnyi-zviazok" aria-labelledby="feedback-title">
         <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)] grid grid-cols-[minmax(0,1fr)] items-start gap-x-[clamp(2rem,6vw,5rem)] gap-y-10 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
           <header class="flex flex-col items-start gap-4">
             <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-accent before:size-[0.4rem] before:flex-none before:rounded-full before:bg-accent before:content-['']">Зворотний зв’язок</p>
@@ -962,7 +951,7 @@
       </dialog>
 
       <!-- КОМПОНЕНТ: Final CTA -->
-      <section class="py-section pt-0" id="cta" aria-labelledby="cta-title">
+      <section class="cv-auto py-section pt-0" id="cta" aria-labelledby="cta-title">
         <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)]">
           <div class="cta-glow relative isolate overflow-hidden rounded-3xl border border-accent/35 px-[clamp(1.5rem,5vw,4rem)] py-[clamp(2.5rem,6vw,4.5rem)] text-center">
             <h2 class="font-heading font-semibold tracking-[-0.01em] mx-auto max-w-[24ch] text-section" id="cta-title">Готовий зробити перший крок?</h2>
@@ -981,7 +970,7 @@
       </section>
 
       <!-- КОМПОНЕНТ: Map — інтерактивна карта Google Maps (адаптивний ембеддинг) -->
-      <section class="pb-section" id="mapa" aria-labelledby="map-title">
+      <section class="cv-auto pb-section" id="mapa" aria-labelledby="map-title">
         <div class="mx-auto w-full max-w-page px-[clamp(1rem,0.4rem+3vw,2rem)] flex flex-col items-center gap-8">
           <header class="flex flex-col items-center gap-4 text-center">
             <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-accent before:size-[0.4rem] before:flex-none before:rounded-full before:bg-accent before:content-['']">Контакти</p>
